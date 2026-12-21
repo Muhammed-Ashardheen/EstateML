@@ -1,0 +1,601 @@
+{
+  "dataset_profile": {
+    "id": "ames_iowa",
+    "name": "Kaggle House Prices: Advanced Regression Techniques",
+    "region": "Ames, Iowa, USA",
+    "currency_code": "USD",
+    "currency_symbol": "$",
+    "train_filename": "train.csv",
+    "test_filename": "test.csv",
+    "target_column": "SalePrice",
+    "source_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques",
+    "disclaimer": "Predictions are statistical estimates trained on historical residential sales in Ames, Iowa, USA (Kaggle House Prices dataset). They reflect patterns in that dataset and do not represent real estate valuations in other cities or current market appraisals."
+  },
+  "total_records": 1460,
+  "total_columns": 81,
+  "numeric_features": 36,
+  "categorical_features": 43,
+  "exact_duplicates": 0,
+  "extreme_leverage_outliers": 2,
+  "sale_price_iqr_outliers": 61,
+  "price_stats": {
+    "mean": 180921.2,
+    "median": 163000.0,
+    "min": 34900.0,
+    "max": 755000.0,
+    "std": 79442.5,
+    "q25": 129975.0,
+    "q75": 214000.0
+  },
+  "price_histogram": {
+    "labels": [
+      "$34k-$79k",
+      "$79k-$124k",
+      "$124k-$169k",
+      "$169k-$214k",
+      "$214k-$259k",
+      "$259k-$304k",
+      "$304k-$349k",
+      "$349k-$394k",
+      "$394k-$439k",
+      "$439k-$484k",
+      "$484k-$529k",
+      "$529k-$574k",
+      "$574k-$619k",
+      "$619k-$664k",
+      "$664k-$709k",
+      "$709k-$755k"
+    ],
+    "counts": [
+      35,
+      266,
+      482,
+      317,
+      163,
+      87,
+      54,
+      26,
+      14,
+      6,
+      2,
+      3,
+      2,
+      1,
+      0,
+      2
+    ]
+  },
+  "neighborhood_summary": [
+    {
+      "neighborhood": "NoRidge",
+      "count": 41,
+      "avg_price": 335295.32,
+      "median_price": 301500.0
+    },
+    {
+      "neighborhood": "NridgHt",
+      "count": 77,
+      "avg_price": 316270.62,
+      "median_price": 315000.0
+    },
+    {
+      "neighborhood": "StoneBr",
+      "count": 25,
+      "avg_price": 310499.0,
+      "median_price": 278000.0
+    },
+    {
+      "neighborhood": "Timber",
+      "count": 38,
+      "avg_price": 242247.45,
+      "median_price": 228475.0
+    },
+    {
+      "neighborhood": "Veenker",
+      "count": 11,
+      "avg_price": 238772.73,
+      "median_price": 218000.0
+    },
+    {
+      "neighborhood": "Somerst",
+      "count": 86,
+      "avg_price": 225379.84,
+      "median_price": 225500.0
+    },
+    {
+      "neighborhood": "ClearCr",
+      "count": 28,
+      "avg_price": 212565.43,
+      "median_price": 200250.0
+    },
+    {
+      "neighborhood": "Crawfor",
+      "count": 51,
+      "avg_price": 210624.73,
+      "median_price": 200624.0
+    },
+    {
+      "neighborhood": "CollgCr",
+      "count": 150,
+      "avg_price": 197965.77,
+      "median_price": 197200.0
+    },
+    {
+      "neighborhood": "Blmngtn",
+      "count": 17,
+      "avg_price": 194870.88,
+      "median_price": 191000.0
+    },
+    {
+      "neighborhood": "Gilbert",
+      "count": 79,
+      "avg_price": 192854.51,
+      "median_price": 181000.0
+    },
+    {
+      "neighborhood": "NWAmes",
+      "count": 73,
+      "avg_price": 189050.07,
+      "median_price": 182900.0
+    },
+    {
+      "neighborhood": "SawyerW",
+      "count": 59,
+      "avg_price": 186555.8,
+      "median_price": 179900.0
+    },
+    {
+      "neighborhood": "Mitchel",
+      "count": 49,
+      "avg_price": 156270.12,
+      "median_price": 153500.0
+    },
+    {
+      "neighborhood": "NAmes",
+      "count": 225,
+      "avg_price": 145847.08,
+      "median_price": 140000.0
+    },
+    {
+      "neighborhood": "NPkVill",
+      "count": 9,
+      "avg_price": 142694.44,
+      "median_price": 146000.0
+    },
+    {
+      "neighborhood": "SWISU",
+      "count": 25,
+      "avg_price": 142591.36,
+      "median_price": 139500.0
+    },
+    {
+      "neighborhood": "Blueste",
+      "count": 2,
+      "avg_price": 137500.0,
+      "median_price": 137500.0
+    },
+    {
+      "neighborhood": "Sawyer",
+      "count": 74,
+      "avg_price": 136793.14,
+      "median_price": 135000.0
+    },
+    {
+      "neighborhood": "OldTown",
+      "count": 113,
+      "avg_price": 128225.3,
+      "median_price": 119000.0
+    },
+    {
+      "neighborhood": "Edwards",
+      "count": 100,
+      "avg_price": 128219.7,
+      "median_price": 121750.0
+    },
+    {
+      "neighborhood": "BrkSide",
+      "count": 58,
+      "avg_price": 124834.05,
+      "median_price": 124300.0
+    },
+    {
+      "neighborhood": "BrDale",
+      "count": 16,
+      "avg_price": 104493.75,
+      "median_price": 106000.0
+    },
+    {
+      "neighborhood": "IDOTRR",
+      "count": 37,
+      "avg_price": 100123.78,
+      "median_price": 103000.0
+    },
+    {
+      "neighborhood": "MeadowV",
+      "count": 17,
+      "avg_price": 98576.47,
+      "median_price": 88000.0
+    }
+  ],
+  "quality_summary": [
+    {
+      "quality": 1,
+      "count": 2,
+      "avg_price": 50150.0
+    },
+    {
+      "quality": 2,
+      "count": 3,
+      "avg_price": 51770.33
+    },
+    {
+      "quality": 3,
+      "count": 20,
+      "avg_price": 87473.75
+    },
+    {
+      "quality": 4,
+      "count": 116,
+      "avg_price": 108420.66
+    },
+    {
+      "quality": 5,
+      "count": 397,
+      "avg_price": 133523.35
+    },
+    {
+      "quality": 6,
+      "count": 374,
+      "avg_price": 161603.03
+    },
+    {
+      "quality": 7,
+      "count": 319,
+      "avg_price": 207716.42
+    },
+    {
+      "quality": 8,
+      "count": 168,
+      "avg_price": 274735.54
+    },
+    {
+      "quality": 9,
+      "count": 43,
+      "avg_price": 367513.02
+    },
+    {
+      "quality": 10,
+      "count": 18,
+      "avg_price": 438588.39
+    }
+  ],
+  "top_correlations": [
+    {
+      "feature": "OverallQual",
+      "correlation": 0.791
+    },
+    {
+      "feature": "GrLivArea",
+      "correlation": 0.7086
+    },
+    {
+      "feature": "GarageCars",
+      "correlation": 0.6404
+    },
+    {
+      "feature": "GarageArea",
+      "correlation": 0.6234
+    },
+    {
+      "feature": "TotalBsmtSF",
+      "correlation": 0.6136
+    },
+    {
+      "feature": "1stFlrSF",
+      "correlation": 0.6059
+    },
+    {
+      "feature": "FullBath",
+      "correlation": 0.5607
+    },
+    {
+      "feature": "TotRmsAbvGrd",
+      "correlation": 0.5337
+    },
+    {
+      "feature": "YearBuilt",
+      "correlation": 0.5229
+    },
+    {
+      "feature": "YearRemodAdd",
+      "correlation": 0.5071
+    },
+    {
+      "feature": "GarageYrBlt",
+      "correlation": 0.4864
+    },
+    {
+      "feature": "MasVnrArea",
+      "correlation": 0.4775
+    }
+  ],
+  "missing_top10": [
+    {
+      "column": "PoolQC",
+      "missing_count": 1453,
+      "missing_pct": 99.52
+    },
+    {
+      "column": "MiscFeature",
+      "missing_count": 1406,
+      "missing_pct": 96.3
+    },
+    {
+      "column": "Alley",
+      "missing_count": 1369,
+      "missing_pct": 93.77
+    },
+    {
+      "column": "Fence",
+      "missing_count": 1179,
+      "missing_pct": 80.75
+    },
+    {
+      "column": "MasVnrType",
+      "missing_count": 872,
+      "missing_pct": 59.73
+    },
+    {
+      "column": "FireplaceQu",
+      "missing_count": 690,
+      "missing_pct": 47.26
+    },
+    {
+      "column": "LotFrontage",
+      "missing_count": 259,
+      "missing_pct": 17.74
+    },
+    {
+      "column": "GarageType",
+      "missing_count": 81,
+      "missing_pct": 5.55
+    },
+    {
+      "column": "GarageYrBlt",
+      "missing_count": 81,
+      "missing_pct": 5.55
+    },
+    {
+      "column": "GarageFinish",
+      "missing_count": 81,
+      "missing_pct": 5.55
+    }
+  ],
+  "generated_charts": [
+    "sale_price_distribution.png",
+    "correlation_heatmap.png",
+    "living_area_vs_price.png",
+    "overall_quality_vs_price.png",
+    "bedrooms_vs_price.png"
+  ],
+  "train_rows": 1166,
+  "validation_rows": 292,
+  "transformed_feature_count": 291,
+  "removed_train_outliers": 2,
+  "feature_defaults": {
+    "raw_columns": [
+      "MSSubClass",
+      "MSZoning",
+      "LotFrontage",
+      "LotArea",
+      "Street",
+      "Alley",
+      "LotShape",
+      "LandContour",
+      "Utilities",
+      "LotConfig",
+      "LandSlope",
+      "Neighborhood",
+      "Condition1",
+      "Condition2",
+      "BldgType",
+      "HouseStyle",
+      "OverallQual",
+      "OverallCond",
+      "YearBuilt",
+      "YearRemodAdd",
+      "RoofStyle",
+      "RoofMatl",
+      "Exterior1st",
+      "Exterior2nd",
+      "MasVnrType",
+      "MasVnrArea",
+      "ExterQual",
+      "ExterCond",
+      "Foundation",
+      "BsmtQual",
+      "BsmtCond",
+      "BsmtExposure",
+      "BsmtFinType1",
+      "BsmtFinSF1",
+      "BsmtFinType2",
+      "BsmtFinSF2",
+      "BsmtUnfSF",
+      "TotalBsmtSF",
+      "Heating",
+      "HeatingQC",
+      "CentralAir",
+      "Electrical",
+      "1stFlrSF",
+      "2ndFlrSF",
+      "LowQualFinSF",
+      "GrLivArea",
+      "BsmtFullBath",
+      "BsmtHalfBath",
+      "FullBath",
+      "HalfBath",
+      "BedroomAbvGr",
+      "KitchenAbvGr",
+      "KitchenQual",
+      "TotRmsAbvGrd",
+      "Functional",
+      "Fireplaces",
+      "FireplaceQu",
+      "GarageType",
+      "GarageYrBlt",
+      "GarageFinish",
+      "GarageCars",
+      "GarageArea",
+      "GarageQual",
+      "GarageCond",
+      "PavedDrive",
+      "WoodDeckSF",
+      "OpenPorchSF",
+      "EnclosedPorch",
+      "3SsnPorch",
+      "ScreenPorch",
+      "PoolArea",
+      "PoolQC",
+      "Fence",
+      "MiscFeature",
+      "MiscVal",
+      "MoSold",
+      "YrSold",
+      "SaleType",
+      "SaleCondition"
+    ],
+    "defaults": {
+      "MSSubClass": 50.0,
+      "MSZoning": "RL",
+      "LotFrontage": 70.0,
+      "LotArea": 9600.0,
+      "Street": "Pave",
+      "Alley": "Grvl",
+      "LotShape": "Reg",
+      "LandContour": "Lvl",
+      "Utilities": "AllPub",
+      "LotConfig": "Inside",
+      "LandSlope": "Gtl",
+      "Neighborhood": "NAmes",
+      "Condition1": "Norm",
+      "Condition2": "Norm",
+      "BldgType": "1Fam",
+      "HouseStyle": "1Story",
+      "OverallQual": 6.0,
+      "OverallCond": 5.0,
+      "YearBuilt": 1972.0,
+      "YearRemodAdd": 1994.0,
+      "RoofStyle": "Gable",
+      "RoofMatl": "CompShg",
+      "Exterior1st": "VinylSd",
+      "Exterior2nd": "VinylSd",
+      "MasVnrType": "BrkFace",
+      "MasVnrArea": 0.0,
+      "ExterQual": "TA",
+      "ExterCond": "TA",
+      "Foundation": "PConc",
+      "BsmtQual": "TA",
+      "BsmtCond": "TA",
+      "BsmtExposure": "No",
+      "BsmtFinType1": "Unf",
+      "BsmtFinSF1": 384.0,
+      "BsmtFinType2": "Unf",
+      "BsmtFinSF2": 0.0,
+      "BsmtUnfSF": 480.0,
+      "TotalBsmtSF": 995.0,
+      "Heating": "GasA",
+      "HeatingQC": "Ex",
+      "CentralAir": "Y",
+      "Electrical": "SBrkr",
+      "1stFlrSF": 1094.5,
+      "2ndFlrSF": 0.0,
+      "LowQualFinSF": 0.0,
+      "GrLivArea": 1472.0,
+      "BsmtFullBath": 0.0,
+      "BsmtHalfBath": 0.0,
+      "FullBath": 2.0,
+      "HalfBath": 0.0,
+      "BedroomAbvGr": 3.0,
+      "KitchenAbvGr": 1.0,
+      "KitchenQual": "TA",
+      "TotRmsAbvGrd": 6.0,
+      "Functional": "Typ",
+      "Fireplaces": 1.0,
+      "FireplaceQu": "Gd",
+      "GarageType": "Attchd",
+      "GarageYrBlt": 1980.0,
+      "GarageFinish": "Unf",
+      "GarageCars": 2.0,
+      "GarageArea": 481.5,
+      "GarageQual": "TA",
+      "GarageCond": "TA",
+      "PavedDrive": "Y",
+      "WoodDeckSF": 0.0,
+      "OpenPorchSF": 27.0,
+      "EnclosedPorch": 0.0,
+      "3SsnPorch": 0.0,
+      "ScreenPorch": 0.0,
+      "PoolArea": 0.0,
+      "PoolQC": "Ex",
+      "Fence": "MnPrv",
+      "MiscFeature": "Shed",
+      "MiscVal": 0.0,
+      "MoSold": 6.0,
+      "YrSold": 2008.0,
+      "SaleType": "WD",
+      "SaleCondition": "Normal"
+    },
+    "avg_garage_area_per_car": 266.85,
+    "categorical_options": {
+      "Neighborhood": [
+        "Blmngtn",
+        "Blueste",
+        "BrDale",
+        "BrkSide",
+        "ClearCr",
+        "CollgCr",
+        "Crawfor",
+        "Edwards",
+        "Gilbert",
+        "IDOTRR",
+        "MeadowV",
+        "Mitchel",
+        "NAmes",
+        "NPkVill",
+        "NWAmes",
+        "NoRidge",
+        "NridgHt",
+        "OldTown",
+        "SWISU",
+        "Sawyer",
+        "SawyerW",
+        "Somerst",
+        "StoneBr",
+        "Timber",
+        "Veenker"
+      ],
+      "BldgType": [
+        "1Fam",
+        "2fmCon",
+        "Duplex",
+        "Twnhs",
+        "TwnhsE"
+      ],
+      "ExterQual": [
+        "Ex",
+        "Gd",
+        "TA",
+        "Fa"
+      ],
+      "GarageType": [
+        "2Types",
+        "Attchd",
+        "Basment",
+        "BuiltIn",
+        "CarPort",
+        "Detchd",
+        "None"
+      ]
+    }
+  }
+}

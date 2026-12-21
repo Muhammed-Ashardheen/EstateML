@@ -1,0 +1,709 @@
+{
+  "trained_at_utc": "2026-12-17T14:52:24.014171+00:00",
+  "dataset_profile": {
+    "id": "ames_iowa",
+    "name": "Kaggle House Prices: Advanced Regression Techniques",
+    "region": "Ames, Iowa, USA",
+    "currency_code": "USD",
+    "currency_symbol": "$",
+    "train_filename": "train.csv",
+    "test_filename": "test.csv",
+    "target_column": "SalePrice",
+    "source_url": "https://www.kaggle.com/competitions/house-prices-advanced-regression-techniques",
+    "disclaimer": "Predictions are statistical estimates trained on historical residential sales in Ames, Iowa, USA (Kaggle House Prices dataset). They reflect patterns in that dataset and do not represent real estate valuations in other cities or current market appraisals."
+  },
+  "best_model_name": "Gradient Boosting Regressor",
+  "selection_criterion": "Lowest validation RMSE (never selected on training accuracy alone)",
+  "best_validation_metrics": {
+    "mae": 14810.03,
+    "mse": 607524590.71,
+    "rmse": 24648.01,
+    "r2": 0.9208
+  },
+  "best_cv_metrics": {
+    "cv_r2_mean": 0.9121,
+    "cv_r2_std": 0.0105,
+    "cv_rmse_mean": 22831.18,
+    "cv_mae_mean": 14271.96
+  },
+  "model_comparison": [
+    {
+      "model_name": "Gradient Boosting Regressor",
+      "train_metrics": {
+        "mae": 5704.7,
+        "mse": 57681689.81,
+        "rmse": 7594.85,
+        "r2": 0.9903
+      },
+      "validation_metrics": {
+        "mae": 14810.03,
+        "mse": 607524590.71,
+        "rmse": 24648.01,
+        "r2": 0.9208
+      },
+      "cv_metrics": {
+        "cv_r2_mean": 0.9121,
+        "cv_r2_std": 0.0105,
+        "cv_rmse_mean": 22831.18,
+        "cv_mae_mean": 14271.96
+      }
+    },
+    {
+      "model_name": "XGBoost Regressor",
+      "train_metrics": {
+        "mae": 5211.89,
+        "mse": 57514832.0,
+        "rmse": 7583.85,
+        "r2": 0.9904
+      },
+      "validation_metrics": {
+        "mae": 14675.76,
+        "mse": 620520768.0,
+        "rmse": 24910.25,
+        "r2": 0.9191
+      },
+      "cv_metrics": {
+        "cv_r2_mean": 0.9033,
+        "cv_r2_std": 0.0181,
+        "cv_rmse_mean": 23892.01,
+        "cv_mae_mean": 14292.78
+      }
+    },
+    {
+      "model_name": "Linear Regression",
+      "train_metrics": {
+        "mae": 12966.17,
+        "mse": 333914210.89,
+        "rmse": 18273.32,
+        "r2": 0.9441
+      },
+      "validation_metrics": {
+        "mae": 18056.42,
+        "mse": 769517365.63,
+        "rmse": 27740.18,
+        "r2": 0.8997
+      },
+      "cv_metrics": {
+        "cv_r2_mean": 0.882,
+        "cv_r2_std": 0.0143,
+        "cv_rmse_mean": 26473.61,
+        "cv_mae_mean": 17624.54
+      }
+    },
+    {
+      "model_name": "Random Forest Regressor",
+      "train_metrics": {
+        "mae": 6826.84,
+        "mse": 137190336.8,
+        "rmse": 11712.83,
+        "r2": 0.977
+      },
+      "validation_metrics": {
+        "mae": 16954.1,
+        "mse": 843312615.0,
+        "rmse": 29039.85,
+        "r2": 0.8901
+      },
+      "cv_metrics": {
+        "cv_r2_mean": 0.885,
+        "cv_r2_std": 0.0145,
+        "cv_rmse_mean": 26112.81,
+        "cv_mae_mean": 16490.16
+      }
+    },
+    {
+      "model_name": "Decision Tree Regressor",
+      "train_metrics": {
+        "mae": 11808.68,
+        "mse": 345298028.81,
+        "rmse": 18582.2,
+        "r2": 0.9422
+      },
+      "validation_metrics": {
+        "mae": 22164.82,
+        "mse": 1204108373.04,
+        "rmse": 34700.26,
+        "r2": 0.843
+      },
+      "cv_metrics": {
+        "cv_r2_mean": 0.8007,
+        "cv_r2_std": 0.0324,
+        "cv_rmse_mean": 34304.94,
+        "cv_mae_mean": 23356.3
+      }
+    }
+  ],
+  "feature_importance": [
+    {
+      "feature": "OverallQual",
+      "label": "Overall Quality",
+      "raw_importance": 0.25748,
+      "std": 0.02032,
+      "importance_pct": 33.27
+    },
+    {
+      "feature": "TotalBsmtSF",
+      "label": "Total Basement Area (sq ft)",
+      "raw_importance": 0.1148,
+      "std": 0.00584,
+      "importance_pct": 14.83
+    },
+    {
+      "feature": "1stFlrSF",
+      "label": "1st Floor Area (sq ft)",
+      "raw_importance": 0.11146,
+      "std": 0.0127,
+      "importance_pct": 14.4
+    },
+    {
+      "feature": "2ndFlrSF",
+      "label": "2nd Floor Area (sq ft)",
+      "raw_importance": 0.09091,
+      "std": 0.01027,
+      "importance_pct": 11.75
+    },
+    {
+      "feature": "GrLivArea",
+      "label": "Above-Grade Living Area (sq ft)",
+      "raw_importance": 0.03695,
+      "std": 0.00927,
+      "importance_pct": 4.77
+    },
+    {
+      "feature": "YearRemodAdd",
+      "label": "Year Remodeled",
+      "raw_importance": 0.01996,
+      "std": 0.0033,
+      "importance_pct": 2.58
+    },
+    {
+      "feature": "LotArea",
+      "label": "Lot Area (sq ft)",
+      "raw_importance": 0.01771,
+      "std": 0.00308,
+      "importance_pct": 2.29
+    },
+    {
+      "feature": "FullBath",
+      "label": "Full Bathrooms",
+      "raw_importance": 0.01584,
+      "std": 0.00347,
+      "importance_pct": 2.05
+    },
+    {
+      "feature": "BsmtFinSF1",
+      "label": "Finished Basement Area (sq ft)",
+      "raw_importance": 0.01513,
+      "std": 0.00095,
+      "importance_pct": 1.96
+    },
+    {
+      "feature": "BsmtQual",
+      "label": "Basement Quality",
+      "raw_importance": 0.01269,
+      "std": 0.00118,
+      "importance_pct": 1.64
+    },
+    {
+      "feature": "GarageCars",
+      "label": "Garage Capacity (cars)",
+      "raw_importance": 0.01061,
+      "std": 0.00096,
+      "importance_pct": 1.37
+    },
+    {
+      "feature": "KitchenQual",
+      "label": "Kitchen Quality",
+      "raw_importance": 0.00998,
+      "std": 0.00106,
+      "importance_pct": 1.29
+    },
+    {
+      "feature": "OverallCond",
+      "label": "Overall Condition",
+      "raw_importance": 0.00936,
+      "std": 0.00081,
+      "importance_pct": 1.21
+    },
+    {
+      "feature": "YearBuilt",
+      "label": "Year Built",
+      "raw_importance": 0.00678,
+      "std": 0.00116,
+      "importance_pct": 0.88
+    },
+    {
+      "feature": "Fireplaces",
+      "label": "Fireplaces",
+      "raw_importance": 0.00503,
+      "std": 0.00217,
+      "importance_pct": 0.65
+    }
+  ],
+  "actual_vs_predicted_samples": [
+    {
+      "actual": 35311.0,
+      "predicted": 66234.85
+    },
+    {
+      "actual": 64500.0,
+      "predicted": 103610.2
+    },
+    {
+      "actual": 68400.0,
+      "predicted": 92741.62
+    },
+    {
+      "actual": 79500.0,
+      "predicted": 108629.83
+    },
+    {
+      "actual": 85000.0,
+      "predicted": 92025.65
+    },
+    {
+      "actual": 91000.0,
+      "predicted": 100408.75
+    },
+    {
+      "actual": 93500.0,
+      "predicted": 100448.78
+    },
+    {
+      "actual": 102776.0,
+      "predicted": 102392.49
+    },
+    {
+      "actual": 107000.0,
+      "predicted": 141709.96
+    },
+    {
+      "actual": 108000.0,
+      "predicted": 122636.94
+    },
+    {
+      "actual": 109008.0,
+      "predicted": 115993.38
+    },
+    {
+      "actual": 113000.0,
+      "predicted": 115632.35
+    },
+    {
+      "actual": 115000.0,
+      "predicted": 99163.59
+    },
+    {
+      "actual": 115000.0,
+      "predicted": 116597.93
+    },
+    {
+      "actual": 118500.0,
+      "predicted": 113648.56
+    },
+    {
+      "actual": 119500.0,
+      "predicted": 113905.6
+    },
+    {
+      "actual": 123000.0,
+      "predicted": 125524.19
+    },
+    {
+      "actual": 124500.0,
+      "predicted": 127049.01
+    },
+    {
+      "actual": 127000.0,
+      "predicted": 127169.49
+    },
+    {
+      "actual": 128200.0,
+      "predicted": 135700.73
+    },
+    {
+      "actual": 129900.0,
+      "predicted": 139970.44
+    },
+    {
+      "actual": 131400.0,
+      "predicted": 129577.03
+    },
+    {
+      "actual": 133000.0,
+      "predicted": 137374.55
+    },
+    {
+      "actual": 134432.0,
+      "predicted": 110863.56
+    },
+    {
+      "actual": 135000.0,
+      "predicted": 134781.31
+    },
+    {
+      "actual": 135750.0,
+      "predicted": 117906.96
+    },
+    {
+      "actual": 137000.0,
+      "predicted": 134078.13
+    },
+    {
+      "actual": 138000.0,
+      "predicted": 136304.58
+    },
+    {
+      "actual": 140000.0,
+      "predicted": 155318.6
+    },
+    {
+      "actual": 141000.0,
+      "predicted": 105126.73
+    },
+    {
+      "actual": 143000.0,
+      "predicted": 134961.09
+    },
+    {
+      "actual": 144000.0,
+      "predicted": 134943.66
+    },
+    {
+      "actual": 144500.0,
+      "predicted": 150547.07
+    },
+    {
+      "actual": 145000.0,
+      "predicted": 141508.47
+    },
+    {
+      "actual": 148500.0,
+      "predicted": 138088.63
+    },
+    {
+      "actual": 152000.0,
+      "predicted": 144972.53
+    },
+    {
+      "actual": 153900.0,
+      "predicted": 165500.3
+    },
+    {
+      "actual": 154900.0,
+      "predicted": 135349.92
+    },
+    {
+      "actual": 155835.0,
+      "predicted": 177420.25
+    },
+    {
+      "actual": 158000.0,
+      "predicted": 139606.79
+    },
+    {
+      "actual": 162900.0,
+      "predicted": 177908.84
+    },
+    {
+      "actual": 165600.0,
+      "predicted": 178950.66
+    },
+    {
+      "actual": 172500.0,
+      "predicted": 165987.65
+    },
+    {
+      "actual": 173500.0,
+      "predicted": 169549.39
+    },
+    {
+      "actual": 175900.0,
+      "predicted": 173624.28
+    },
+    {
+      "actual": 178000.0,
+      "predicted": 171783.66
+    },
+    {
+      "actual": 180000.0,
+      "predicted": 221370.08
+    },
+    {
+      "actual": 183500.0,
+      "predicted": 193549.88
+    },
+    {
+      "actual": 185750.0,
+      "predicted": 182081.08
+    },
+    {
+      "actual": 189000.0,
+      "predicted": 184592.2
+    },
+    {
+      "actual": 192500.0,
+      "predicted": 206664.31
+    },
+    {
+      "actual": 195400.0,
+      "predicted": 195093.14
+    },
+    {
+      "actual": 197000.0,
+      "predicted": 193579.15
+    },
+    {
+      "actual": 201000.0,
+      "predicted": 229391.31
+    },
+    {
+      "actual": 205000.0,
+      "predicted": 173231.34
+    },
+    {
+      "actual": 213000.0,
+      "predicted": 196523.38
+    },
+    {
+      "actual": 217500.0,
+      "predicted": 197708.47
+    },
+    {
+      "actual": 225000.0,
+      "predicted": 191213.18
+    },
+    {
+      "actual": 230000.0,
+      "predicted": 218879.89
+    },
+    {
+      "actual": 240000.0,
+      "predicted": 271791.87
+    }
+  ],
+  "evaluation_charts": [
+    "model_comparison.png",
+    "feature_importance.png",
+    "actual_vs_predicted.png"
+  ],
+  "feature_defaults": {
+    "raw_columns": [
+      "MSSubClass",
+      "MSZoning",
+      "LotFrontage",
+      "LotArea",
+      "Street",
+      "Alley",
+      "LotShape",
+      "LandContour",
+      "Utilities",
+      "LotConfig",
+      "LandSlope",
+      "Neighborhood",
+      "Condition1",
+      "Condition2",
+      "BldgType",
+      "HouseStyle",
+      "OverallQual",
+      "OverallCond",
+      "YearBuilt",
+      "YearRemodAdd",
+      "RoofStyle",
+      "RoofMatl",
+      "Exterior1st",
+      "Exterior2nd",
+      "MasVnrType",
+      "MasVnrArea",
+      "ExterQual",
+      "ExterCond",
+      "Foundation",
+      "BsmtQual",
+      "BsmtCond",
+      "BsmtExposure",
+      "BsmtFinType1",
+      "BsmtFinSF1",
+      "BsmtFinType2",
+      "BsmtFinSF2",
+      "BsmtUnfSF",
+      "TotalBsmtSF",
+      "Heating",
+      "HeatingQC",
+      "CentralAir",
+      "Electrical",
+      "1stFlrSF",
+      "2ndFlrSF",
+      "LowQualFinSF",
+      "GrLivArea",
+      "BsmtFullBath",
+      "BsmtHalfBath",
+      "FullBath",
+      "HalfBath",
+      "BedroomAbvGr",
+      "KitchenAbvGr",
+      "KitchenQual",
+      "TotRmsAbvGrd",
+      "Functional",
+      "Fireplaces",
+      "FireplaceQu",
+      "GarageType",
+      "GarageYrBlt",
+      "GarageFinish",
+      "GarageCars",
+      "GarageArea",
+      "GarageQual",
+      "GarageCond",
+      "PavedDrive",
+      "WoodDeckSF",
+      "OpenPorchSF",
+      "EnclosedPorch",
+      "3SsnPorch",
+      "ScreenPorch",
+      "PoolArea",
+      "PoolQC",
+      "Fence",
+      "MiscFeature",
+      "MiscVal",
+      "MoSold",
+      "YrSold",
+      "SaleType",
+      "SaleCondition"
+    ],
+    "defaults": {
+      "MSSubClass": 50.0,
+      "MSZoning": "RL",
+      "LotFrontage": 70.0,
+      "LotArea": 9600.0,
+      "Street": "Pave",
+      "Alley": "Grvl",
+      "LotShape": "Reg",
+      "LandContour": "Lvl",
+      "Utilities": "AllPub",
+      "LotConfig": "Inside",
+      "LandSlope": "Gtl",
+      "Neighborhood": "NAmes",
+      "Condition1": "Norm",
+      "Condition2": "Norm",
+      "BldgType": "1Fam",
+      "HouseStyle": "1Story",
+      "OverallQual": 6.0,
+      "OverallCond": 5.0,
+      "YearBuilt": 1972.0,
+      "YearRemodAdd": 1994.0,
+      "RoofStyle": "Gable",
+      "RoofMatl": "CompShg",
+      "Exterior1st": "VinylSd",
+      "Exterior2nd": "VinylSd",
+      "MasVnrType": "BrkFace",
+      "MasVnrArea": 0.0,
+      "ExterQual": "TA",
+      "ExterCond": "TA",
+      "Foundation": "PConc",
+      "BsmtQual": "TA",
+      "BsmtCond": "TA",
+      "BsmtExposure": "No",
+      "BsmtFinType1": "Unf",
+      "BsmtFinSF1": 384.0,
+      "BsmtFinType2": "Unf",
+      "BsmtFinSF2": 0.0,
+      "BsmtUnfSF": 480.0,
+      "TotalBsmtSF": 995.0,
+      "Heating": "GasA",
+      "HeatingQC": "Ex",
+      "CentralAir": "Y",
+      "Electrical": "SBrkr",
+      "1stFlrSF": 1094.5,
+      "2ndFlrSF": 0.0,
+      "LowQualFinSF": 0.0,
+      "GrLivArea": 1472.0,
+      "BsmtFullBath": 0.0,
+      "BsmtHalfBath": 0.0,
+      "FullBath": 2.0,
+      "HalfBath": 0.0,
+      "BedroomAbvGr": 3.0,
+      "KitchenAbvGr": 1.0,
+      "KitchenQual": "TA",
+      "TotRmsAbvGrd": 6.0,
+      "Functional": "Typ",
+      "Fireplaces": 1.0,
+      "FireplaceQu": "Gd",
+      "GarageType": "Attchd",
+      "GarageYrBlt": 1980.0,
+      "GarageFinish": "Unf",
+      "GarageCars": 2.0,
+      "GarageArea": 481.5,
+      "GarageQual": "TA",
+      "GarageCond": "TA",
+      "PavedDrive": "Y",
+      "WoodDeckSF": 0.0,
+      "OpenPorchSF": 27.0,
+      "EnclosedPorch": 0.0,
+      "3SsnPorch": 0.0,
+      "ScreenPorch": 0.0,
+      "PoolArea": 0.0,
+      "PoolQC": "Ex",
+      "Fence": "MnPrv",
+      "MiscFeature": "Shed",
+      "MiscVal": 0.0,
+      "MoSold": 6.0,
+      "YrSold": 2008.0,
+      "SaleType": "WD",
+      "SaleCondition": "Normal"
+    },
+    "avg_garage_area_per_car": 266.85,
+    "categorical_options": {
+      "Neighborhood": [
+        "Blmngtn",
+        "Blueste",
+        "BrDale",
+        "BrkSide",
+        "ClearCr",
+        "CollgCr",
+        "Crawfor",
+        "Edwards",
+        "Gilbert",
+        "IDOTRR",
+        "MeadowV",
+        "Mitchel",
+        "NAmes",
+        "NPkVill",
+        "NWAmes",
+        "NoRidge",
+        "NridgHt",
+        "OldTown",
+        "SWISU",
+        "Sawyer",
+        "SawyerW",
+        "Somerst",
+        "StoneBr",
+        "Timber",
+        "Veenker"
+      ],
+      "BldgType": [
+        "1Fam",
+        "2fmCon",
+        "Duplex",
+        "Twnhs",
+        "TwnhsE"
+      ],
+      "ExterQual": [
+        "Ex",
+        "Gd",
+        "TA",
+        "Fa"
+      ],
+      "GarageType": [
+        "2Types",
+        "Attchd",
+        "Basment",
+        "BuiltIn",
+        "CarPort",
+        "Detchd",
+        "None"
+      ]
+    }
+  },
+  "train_rows": 1166,
+  "validation_rows": 292,
+  "encoded_feature_count": 291
+}

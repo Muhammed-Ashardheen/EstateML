@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% block title %}Prediction History | EstateML{% endblock %}
+
+{% block content %}
+<div class="page-header-strip">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="text-emerald fw-bold text-uppercase small">
+          {% if current_user %}<i class="bi bi-lock-fill me-1"></i>Private Account History ({{ current_user.email }}){% else %}Session-Scoped Valuation Log{% endif %}
+        </span>
+        <h1 class="fw-bold mt-1 mb-1 text-forest">Prediction History</h1>
+        <p class="text-muted mb-0">
+          {% if current_user %}
+            Showing private valuations owned exclusively by your account.
+          {% else %}
+            Showing valuations from your current browser session. <a href="{{ url_for('auth.login_page') }}" class="text-emerald fw-semibold">Sign in</a> to save permanent private history across devices.
+          {% endif %}
+        </p>
+      </div>
+      <div class="d-flex flex-wrap gap-2">
+        <input type="search" id="historySearch" class="form-control" placeholder="Filter region, locality, or model..." style="min-width: 240px;" />
+        <a href="{{ url_for('main.predict_page') }}" class="btn btn-primary-saas text-nowrap">
+          <i class="bi bi-plus-lg me-1"></i> New Prediction
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div id="historyAlert" class="alert d-none" role="alert"></div>
+
+    <div class="saas-card p-3 p-md-4">
+      {% if records %}
+      <div class="table-responsive">
+        <table class="table table-hover align-middle table-saas mb-0" id="historyTable">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Location &amp; Neighborhood</th>
+              <th>Living Area</th>
+              <th>Quality</th>
+              <th>Beds / Baths</th>
+              <th>Built</th>
+              <th>Estimated Price</th>
+              <th>Model</th>
+              <th>Date (UTC)</th>
+              <th class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for r in records %}
+            <tr data-record-id="{{ r.id }}">
+              <td class="text-muted small">#{{ r.id }}</td>
+              <td>
+                <div class="fw-semibold text-forest">{{ r.neighborhood_label }}</div>
+                <div class="small text-muted">{{ r.house_type_label }}</div>
+                {% if r.address_summary %}
+                  <div class="small text-emerald"><i class="bi bi-geo-alt-fill me-1"></i>{{ r.address_summary }}</div>
+                {% endif %}
+              </td>
+              <td>{{ "{:,.0f}".format(r.living_area) }} sq ft</td>
+              <td><span class="badge badge-emerald">{{ r.overall_quality }}/10</span></td>
+              <td>{{ r.bedrooms }} bd / {{ r.full_bathrooms }}f {{ r.half_bathrooms }}h</td>
+              <td>{{ r.year_built }}</td>
+              <td>
+                <div class="fw-bold text-emerald">{{ r.formatted_price }}</div>
+                <div class="text-muted" style="font-size: 0.72rem;">{{ r.currency_code or 'USD' }}</div>
+              </td>
+              <td>
+                <div class="small fw-semibold text-forest">{{ r.model_version or 'v2.0.0' }}</div>
+                <div class="small text-muted">{{ r.region_id or 'ames_iowa' }}</div>
+              </td>
+              <td class="small text-muted">{{ r.created_at }}</td>
+              <td class="text-end">
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger delete-history-btn"
+                  data-id="{{ r.id }}"
+                  title="Delete record"
+                >
+                  <i class="bi bi-trash"></i>
+                </button>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+      <div class="text-center py-5">
+        <span class="brand-icon mx-auto mb-3" style="width: 54px; height: 54px; font-size: 1.4rem;">
+          <i class="bi bi-clock-history"></i>
+        </span>
+        <h5 class="mt-2 fw-bold text-forest">No Predictions Recorded Yet</h5>
+        <p class="text-muted">Run a house price prediction to see it logged here with full location and model metadata.</p>
+        <a href="{{ url_for('main.predict_page') }}" class="btn btn-primary-saas">Estimate a Property</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}

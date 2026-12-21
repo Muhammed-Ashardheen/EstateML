@@ -1,0 +1,286 @@
+{% extends "base.html" %}
+{% block title %}Analytics &amp; Explainable AI | EstateML{% endblock %}
+
+{% block content %}
+<div class="page-header-strip">
+  <div class="container">
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+      <div>
+        <span class="text-emerald fw-bold text-uppercase small">Data Science, XAI &amp; Live Database Monitoring</span>
+        <h1 class="fw-bold mt-1 mb-1 text-forest">Analytics &amp; Model Performance Dashboard</h1>
+        <p class="text-muted mb-0">
+          Dataset diagnostics, multi-model validation benchmarks, feature importance, and real-time database prediction trends.
+        </p>
+      </div>
+      <a href="{{ url_for('main.predict_page') }}" class="btn btn-primary-saas">
+        <i class="bi bi-calculator me-1"></i> New Prediction
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    {% if error_message %}
+      <div class="alert alert-warning">{{ error_message }}</div>
+    {% else %}
+      <!-- Top KPIs -->
+      <div class="row g-3 mb-4">
+        <div class="col-6 col-lg-2">
+          <div class="kpi-card">
+            <div class="kpi-label">Dataset Records</div>
+            <div class="kpi-value">{{ "{:,}".format(analytics.dataset_stats.total_records) }}</div>
+          </div>
+        </div>
+
+        <div class="alert alert-mint d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4" role="status">
+          <div>
+            <i class="bi bi-shield-check text-emerald me-1"></i>
+            <strong>Regional coverage:</strong>
+            Ames USD remains independent from the Indian v1.0.0 HistGradientBoosting workflow.
+          </div>
+          <span class="badge badge-emerald-solid">INR + USD supported</span>
+        </div>
+
+        <div class="row g-3 mb-4">
+          {% set usd = analytics.history_analytics.by_currency.get('USD') if analytics.history_analytics and analytics.history_analytics.by_currency else none %}
+          {% set inr = analytics.history_analytics.by_currency.get('INR') if analytics.history_analytics and analytics.history_analytics.by_currency else none %}
+          <div class="col-md-6">
+            <div class="kpi-card">
+              <div class="kpi-label">Saved Valuations — USD</div>
+              <div class="kpi-value">{{ '$' + "{:,.0f}".format(usd.avg_predicted_price) if usd else '$0' }}</div>
+              <div class="small text-muted mt-1">{{ usd.total_predictions if usd else 0 }} records · {{ '$' + "{:,.0f}".format(usd.min_predicted_price) if usd else '$0' }} – {{ '$' + "{:,.0f}".format(usd.max_predicted_price) if usd else '$0' }}</div>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <div class="kpi-card">
+              <div class="kpi-label">Saved Valuations — INR</div>
+              {% if inr %}
+              <div class="kpi-value">₹{{ "{:,}".format(inr.avg_predicted_price | round(0) | int) }}</div>
+              <div class="small text-muted mt-1">{{ inr.total_predictions }} records · ₹{{ "{:,}".format(inr.min_predicted_price | round(0) | int) }} – ₹{{ "{:,}".format(inr.max_predicted_price | round(0) | int) }}</div>
+              {% else %}
+              <div class="kpi-value">₹0</div>
+              <div class="small text-muted mt-1">0 records · ₹0 – ₹0</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Dataset Price</div>
+            <div class="kpi-value">${{ "{:,.0f}".format(analytics.price_stats.mean) }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="kpi-card">
+            <div class="kpi-label">Price Range</div>
+            <div class="fw-bold text-forest mt-2">${{ "{:,.0f}".format(analytics.price_stats.min / 1000) }}k – ${{ "{:,.0f}".format(analytics.price_stats.max / 1000) }}k</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="kpi-card">
+            <div class="kpi-label">Best Val R²</div>
+            <div class="kpi-value text-emerald">{{ "%.4f"|format(analytics.best_validation_metrics.r2) }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="kpi-card">
+            <div class="kpi-label">Best Val RMSE</div>
+            <div class="kpi-value">${{ "{:,.0f}".format(analytics.best_validation_metrics.rmse) }}</div>
+          </div>
+        </div>
+        <div class="col-6 col-lg-2">
+          <div class="kpi-card">
+            <div class="kpi-label">DB Predictions</div>
+            <div class="kpi-value">{{ analytics.history_analytics.total_predictions if analytics.history_analytics else 0 }}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Chart.js Row 1 -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="saas-card p-4 h-100">
+            <h5 class="fw-bold mb-1 text-forest">House Selling Price Distribution</h5>
+            <p class="small text-muted mb-3">Histogram of property sale prices across the 1,460 Ames, Iowa records.</p>
+            <div class="chart-container">
+              <canvas id="priceDistChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="saas-card p-4 h-100">
+            <h5 class="fw-bold mb-1 text-forest">Model Validation R² &amp; RMSE Comparison</h5>
+            <p class="small text-muted mb-3">Selected best model: <strong>{{ analytics.best_model_name }}</strong> ({{ analytics.model_version }}).</p>
+            <div class="chart-container">
+              <canvas id="modelCompChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Chart.js Row 2 (Explainability & Actual vs Predicted) -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="saas-card p-4 h-100">
+            <h5 class="fw-bold mb-1 text-forest">Top Factors Influencing House Prices</h5>
+            <p class="small text-muted mb-2">Global permutation feature importance on held-out validation properties.</p>
+            <div class="alert alert-mint py-2 px-3 small mb-3">
+              <i class="bi bi-info-circle text-emerald me-1"></i> {{ analytics.explainability_note }}
+            </div>
+            <div class="chart-container">
+              <canvas id="featureImpChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-6">
+          <div class="saas-card p-4 h-100">
+            <h5 class="fw-bold mb-1 text-forest">Actual vs. Predicted Validation Prices</h5>
+            <p class="small text-muted mb-3">Sampled validation properties compared against {{ analytics.best_model_name }} predictions.</p>
+            <div class="chart-container">
+              <canvas id="actualPredChart"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Database Prediction History Chart & Regional Registry -->
+      <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+          <div class="saas-card p-4 h-100">
+            <h5 class="fw-bold mb-1 text-forest">Recent Saved Valuations Trend (Live DB)</h5>
+            <p class="small text-muted mb-3">Real predictions stored in the database ({{ 'your account' if current_user else 'platform total' }}).</p>
+            <div id="historyChartEmpty" class="p-4 text-center text-muted small d-none">
+              No saved valuations in the database yet. Generate a prediction on the <a href="{{ url_for('main.predict_page') }}">Predict Price</a> page to populate live history charts.
+            </div>
+            <div class="row g-3" id="historyChartWrap">
+              <div class="col-12" id="historyUsdWrap">
+                <div class="small fw-semibold text-forest mb-2">USD Trend</div>
+                <div class="chart-container">
+                  <canvas id="historyTrendUsdChart"></canvas>
+                </div>
+              </div>
+              <div class="col-12 d-none" id="historyInrWrap">
+                <div class="small fw-semibold text-forest mb-2">INR Trend</div>
+                <div class="chart-container">
+                  <canvas id="historyTrendInrChart"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="saas-card p-4 h-100">
+            <h5 class="fw-bold mb-1 text-forest">Regional Dataset &amp; Model Readiness</h5>
+            <p class="small text-muted mb-3">Unsupported regional valuations remain disabled until a verified dataset is trained.</p>
+            <div class="table-responsive">
+              <table class="table table-sm align-middle table-saas mb-0">
+                <thead>
+                  <tr>
+                    <th>Region</th>
+                    <th>Currency</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for reg in analytics.regional_catalog %}
+                  <tr>
+                    <td>
+                      <div class="fw-semibold text-forest">{{ reg.region }}</div>
+                      <div class="text-muted" style="font-size: 0.73rem;">{{ reg.id }}</div>
+                    </td>
+                    <td>{{ reg.currency_code }} ({{ reg.currency_symbol }})</td>
+                    <td>
+                      {% if reg.model_available %}
+                        <span class="badge badge-emerald-solid">{{ 'Active Demo Baseline' if reg.is_demo_baseline else 'Active Regional Model' }}</span>
+                      {% else %}
+                        <span class="badge text-bg-secondary">Awaiting Verified Dataset</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Model Comparison Table -->
+      <div class="saas-card p-4 mb-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center mb-3">
+          <div>
+            <h5 class="fw-bold mb-0 text-forest">Regression Algorithm Benchmark Table</h5>
+            <small class="text-muted">Trained on {{ analytics.dataset_stats.train_rows }} properties, validated on {{ analytics.dataset_stats.validation_rows }} unseen properties (plus 5-fold CV).</small>
+          </div>
+          <span class="badge badge-emerald-solid px-3 py-2">Best: {{ analytics.best_model_name }} ({{ analytics.model_version }})</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-hover align-middle table-saas mb-0">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th>Val MAE</th>
+                <th>Val MSE</th>
+                <th>Val RMSE</th>
+                <th>Val R²</th>
+                <th>Train R²</th>
+                <th>5-Fold CV R²</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for m in analytics.model_comparison %}
+              <tr class="{% if m.model_name == analytics.best_model_name %}best-model-row fw-semibold{% endif %}">
+                <td>
+                  {{ m.model_name }}
+                  {% if m.model_name == analytics.best_model_name %}
+                    <span class="badge badge-emerald-solid ms-1">Selected</span>
+                  {% endif %}
+                </td>
+                <td>${{ "{:,.2f}".format(m.validation_metrics.mae) }}</td>
+                <td>{{ "{:,.0f}".format(m.validation_metrics.mse) }}</td>
+                <td>${{ "{:,.2f}".format(m.validation_metrics.rmse) }}</td>
+                <td>{{ "%.4f"|format(m.validation_metrics.r2) }}</td>
+                <td>{{ "%.4f"|format(m.train_metrics.r2) }}</td>
+                <td>{{ "%.4f"|format(m.cv_metrics.cv_r2_mean) }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- EDA & Evaluation Image Gallery -->
+      <div class="saas-card p-4">
+        <h5 class="fw-bold mb-1 text-forest">Exploratory Data Analysis &amp; Diagnostic Plots</h5>
+        <p class="small text-muted mb-4">Generated directly from the Kaggle Ames Housing training dataset via Matplotlib &amp; Seaborn.</p>
+        <div class="row g-4">
+          {% for key, title in [
+            ('correlation_heatmap', 'Top Correlated Features Heatmap'),
+            ('living_area_vs_price', 'Living Area vs. Selling Price'),
+            ('overall_quality_vs_price', 'Overall Quality vs. Selling Price'),
+            ('bedrooms_vs_price', 'Bedrooms vs. Selling Price'),
+            ('feature_importance', 'Permutation Feature Importance'),
+            ('actual_vs_predicted', 'Validation Actual vs. Predicted')
+          ] %}
+            {% if analytics.charts.get(key) %}
+            <div class="col-md-6">
+              <div class="p-2 border rounded-3 bg-white">
+                <div class="small fw-semibold px-2 py-1 text-forest">{{ title }}</div>
+                <img src="{{ analytics.charts[key] }}" alt="{{ title }}" class="img-fluid eda-img w-100" loading="lazy" />
+              </div>
+            </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

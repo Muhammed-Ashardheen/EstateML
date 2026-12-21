@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+{% block title %}Create Account | EstateML{% endblock %}
+
+{% block content %}
+<section class="py-5">
+  <div class="container">
+    <div class="saas-card auth-card p-4 p-md-5">
+      <div class="text-center mb-4">
+        <span class="brand-icon mx-auto mb-3"><i class="bi bi-person-plus-fill"></i></span>
+        <h2 class="fw-bold text-forest mb-1">Create Your Account</h2>
+        <p class="text-muted small mb-0">Save private property predictions and manage regional real estate profiles.</p>
+      </div>
+
+      <form method="POST" action="{{ url_for('auth.register_page') }}" novalidate>
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+
+        <div class="mb-3">
+          <label for="full_name" class="form-label fw-semibold">Full Name</label>
+          <input type="text" class="form-control {% if errors.get('full_name') %}is-invalid{% endif %}" id="full_name" name="full_name" value="{{ form_data.get('full_name', '') }}" placeholder="e.g., Priya Raman" required />
+          {% if errors.get('full_name') %}<div class="invalid-feedback">{{ errors['full_name'] }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label fw-semibold">Email Address</label>
+          <input type="email" class="form-control {% if errors.get('email') %}is-invalid{% endif %}" id="email" name="email" value="{{ form_data.get('email', '') }}" placeholder="you@example.com" required autocomplete="email" />
+          {% if errors.get('email') %}<div class="invalid-feedback">{{ errors['email'] }}</div>{% endif %}
+        </div>
+
+        <div class="mb-3">
+          <label for="preferred_region" class="form-label fw-semibold">Default Regional Profile</label>
+          <select class="form-select" id="preferred_region" name="preferred_region">
+            {% for r in regions %}
+            <option value="{{ r.id }}" {% if form_data.get('preferred_region', 'ames_iowa') == r.id %}selected{% endif %}>
+              {{ r.region }} ({{ r.currency_code }} — {{ 'Active Demo' if r.is_demo_baseline else ('Ready' if r.model_available else 'Dataset Pending') }})
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label fw-semibold">Password</label>
+          <input type="password" class="form-control {% if errors.get('password') %}is-invalid{% endif %}" id="password" name="password" placeholder="Min 8 characters with letter &amp; number" required autocomplete="new-password" />
+          {% if errors.get('password') %}<div class="invalid-feedback">{{ errors['password'] }}</div>{% endif %}
+        </div>
+
+        <div class="mb-4">
+          <label for="confirm_password" class="form-label fw-semibold">Confirm Password</label>
+          <input type="password" class="form-control {% if errors.get('confirm_password') %}is-invalid{% endif %}" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required autocomplete="new-password" />
+          {% if errors.get('confirm_password') %}<div class="invalid-feedback">{{ errors['confirm_password'] }}</div>{% endif %}
+        </div>
+
+        <button type="submit" class="btn btn-primary-saas w-100 mb-3">
+          <i class="bi bi-check2-circle me-1"></i> Create Account
+        </button>
+
+        <div class="text-center small text-muted">
+          Already registered? <a href="{{ url_for('auth.login_page') }}" class="fw-semibold text-emerald">Sign in here</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+{% endblock %}

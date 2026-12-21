@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+{% block title %}AI-Powered House Price Predictor | EstateML{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="hero-section">
+  <div class="container">
+    <div class="row align-items-center gy-5">
+      <div class="col-lg-6">
+        <div class="hero-badge mb-3">
+          <i class="bi bi-cpu-fill"></i>
+          <span>Ames (USD) &amp; India (INR) Valuation</span>
+        </div>
+        <h1 class="hero-title mb-3">
+          Clear Property Insights from <span class="text-accent">Modern ML Models</span>
+        </h1>
+        <p class="hero-subtitle mb-4">
+          Compare transparent Ames and Indian residential estimates with regional model checks,
+          confidence guidance, and price ranges—before making a decision.
+        </p>
+
+        <div class="d-flex flex-wrap gap-3 mb-4">
+          <a href="{{ url_for('main.predict_page') }}" class="btn btn-primary-saas btn-lg">
+            <i class="bi bi-lightning-charge-fill me-1"></i> Predict House Price
+          </a>
+          <a href="{{ url_for('main.dashboard_page') }}" class="btn btn-outline-saas btn-lg">
+            <i class="bi bi-bar-chart-line me-1"></i> Analytics Dashboard
+          </a>
+        </div>
+
+        {% if model_info and model_info.best_validation_metrics %}
+        <div class="row g-3 pt-2">
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="kpi-label">Active Model</span>
+                <span class="kpi-icon"><i class="bi bi-stars"></i></span>
+              </div>
+              <div class="fw-bold text-emerald mt-1">{{ model_info.best_model_name }}</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="kpi-label">Validation R²</span>
+                <span class="kpi-icon"><i class="bi bi-bullseye"></i></span>
+              </div>
+              <div class="kpi-value">{{ "%.4f"|format(model_info.best_validation_metrics.r2) }}</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span class="kpi-label">Dataset Records</span>
+                <span class="kpi-icon"><i class="bi bi-database-check"></i></span>
+              </div>
+              <div class="kpi-value">{{ "{:,}".format(analytics.dataset_stats.total_records) if analytics and analytics.dataset_stats else '1,460' }}</div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+
+      <div class="col-lg-6">
+        <div class="hero-visual-card">
+          <img src="{{ url_for('static', filename='images/hero-house.svg') }}" alt="AI House Valuation Visual" class="img-fluid rounded-4" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section class="py-5">
+  <div class="container py-3">
+    <div class="text-center mb-5">
+      <span class="text-emerald fw-bold text-uppercase small">End-to-End Architecture</span>
+      <h2 class="fw-bold mt-1 text-forest">How EstateML Estimates Property Values</h2>
+      <p class="text-muted mx-auto" style="max-width: 640px;">
+        Every estimate passes through the exact preprocessing pipeline and trained regression model evaluated on unseen validation properties.
+      </p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4">
+        <div class="saas-card saas-card-hover p-4 h-100">
+          <div class="step-badge mb-3">01</div>
+      <h5 class="fw-bold text-forest">Choose a Regional Market</h5>
+          <p class="text-muted mb-0">
+        Switch between the Ames USD baseline or supported Indian markets, with unsupported locations clearly identified.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="saas-card saas-card-hover p-4 h-100">
+          <div class="step-badge mb-3">02</div>
+          <h5 class="fw-bold text-forest">Use Market-Specific Inputs</h5>
+          <p class="text-muted mb-0">
+            Ames and Indian forms collect the right fields for each workflow, then validate them server-side before inference.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="saas-card saas-card-hover p-4 h-100">
+          <div class="step-badge mb-3">03</div>
+          <h5 class="fw-bold text-forest">Review, Save &amp; Track</h5>
+          <p class="text-muted mb-0">
+            View a formatted currency estimate, range, model details, warnings, and disclaimer, with optional private history persistence.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Technology & Regional Scope -->
+<section class="py-5 bg-white border-top border-bottom">
+  <div class="container py-2">
+    <div class="row align-items-center gy-4">
+      <div class="col-lg-7">
+        <h3 class="fw-bold mb-3 text-forest">Production-Style Technology Stack</h3>
+        <p class="text-muted mb-4">
+          Built with clean separation between ML training, Flask REST APIs, SQLite storage, and a responsive Bootstrap 5 + Chart.js interface.
+        </p>
+        <div class="row g-3">
+          <div class="col-sm-6">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-check-circle-fill text-emerald mt-1"></i>
+              <div><strong>ML &amp; Data:</strong> Python, Pandas, NumPy, Scikit-learn Pipelines, XGBoost</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-check-circle-fill text-emerald mt-1"></i>
+              <div><strong>Backend &amp; DB:</strong> Flask Blueprints, REST JSON API, Joblib, SQLite</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-check-circle-fill text-emerald mt-1"></i>
+              <div><strong>Visualizations:</strong> Chart.js Interactive Charts, Matplotlib, Seaborn</div>
+            </div>
+          </div>
+          <div class="col-sm-6">
+            <div class="d-flex align-items-start gap-2">
+              <i class="bi bi-check-circle-fill text-emerald mt-1"></i>
+              <div><strong>Quality Assurance:</strong> Automated Pytest Suite &amp; Server Validation</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5">
+        <div class="saas-card bg-mint-soft p-4">
+          <div class="d-flex align-items-center gap-2 mb-2 text-emerald fw-bold">
+            <i class="bi bi-info-circle-fill"></i>
+            <span>Dataset Scope &amp; Regional Extensibility</span>
+          </div>
+          <p class="small text-secondary mb-3">
+            The active model is trained exclusively on historical residential transactions in <strong>Ames, Iowa, USA</strong> (1,460 records, 81 columns).
+            Configuration profiles in <code>config.py</code> allow plugging in additional regional datasets without rewriting the web interface.
+          </p>
+          <a href="{{ url_for('main.about_page') }}" class="btn btn-sm btn-outline-saas">
+            Explore ML Architecture <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

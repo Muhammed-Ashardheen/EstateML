@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}My Profile | EstateML{% endblock %}
+
+{% block content %}
+<div class="page-header-strip">
+  <div class="container">
+    <span class="text-emerald fw-bold text-uppercase small">Authenticated Account</span>
+    <h1 class="fw-bold mt-1 mb-1 text-forest">{{ user.full_name }}</h1>
+    <p class="text-muted mb-0">{{ user.email }} &bull; Member since {{ user.created_at }}</p>
+  </div>
+
+  <div class="row g-3 mb-4">
+    {% set usd = summary.by_currency.get('USD') if summary.by_currency else none %}
+    {% set inr = summary.by_currency.get('INR') if summary.by_currency else none %}
+    <div class="col-md-6">
+      <div class="saas-card p-3">
+        <div class="kpi-label">USD Valuation Range</div>
+        <div class="fw-bold text-forest mt-2">
+          {{ '$' + "{:,.0f}".format(usd.min_predicted_price) + ' – $' + "{:,.0f}".format(usd.max_predicted_price) if usd else '$0 – $0' }}
+        </div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="saas-card p-3">
+        <div class="kpi-label">INR Valuation Range</div>
+        <div class="fw-bold text-forest mt-2">
+          {% if inr %}
+            ₹{{ "{:,}".format(inr.min_predicted_price | round(0) | int) }} – ₹{{ "{:,}".format(inr.max_predicted_price | round(0) | int) }}
+          {% else %}
+            ₹0 – ₹0
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-4">
+        <div class="saas-card p-4">
+          <h5 class="fw-bold text-forest mb-3">Regional Preference</h5>
+          <form method="POST" action="{{ url_for('auth.profile_page') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <div class="mb-3">
+              <label for="preferred_region" class="form-label small fw-semibold">Default Valuation Market</label>
+              <select class="form-select" id="preferred_region" name="preferred_region">
+                {% for r in regions %}
+                <option value="{{ r.id }}" {% if user.preferred_region == r.id %}selected{% endif %}>
+                  {{ r.region }} ({{ 'Ready' if r.model_available else 'Dataset Pending' }})
+                </option>
+                {% endfor %}
+              </select>
+            </div>
+            <button type="submit" class="btn btn-sm btn-primary-saas w-100">Save Preference</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-lg-8">
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Your Saved Valuations</div>
+              <div class="kpi-value">{{ summary.total_predictions }}</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Estimate (USD)</div>
+              {% set usd = summary.by_currency.get('USD') if summary.by_currency else none %}
+              <div class="kpi-value">{{ '$' + "{:,.0f}".format(usd.avg_predicted_price) if usd else '$0' }}</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Avg Estimate (INR)</div>
+              {% set inr = summary.by_currency.get('INR') if summary.by_currency else none %}
+              <div class="kpi-value">{{ '₹' + "{:,}".format(inr.avg_predicted_price | round(0) | int) if inr else '₹0' }}</div>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="kpi-card">
+              <div class="kpi-label">Privacy Scope</div>
+              <div class="fw-bold text-emerald mt-2"><i class="bi bi-lock-fill me-1"></i>Private to You</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="saas-card p-4">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold text-forest mb-0">Recent Private Valuations</h5>
+            <a href="{{ url_for('main.history_page') }}" class="btn btn-sm btn-outline-saas">Full History</a>
+          </div>
+          {% if recent_records %}
+          <div class="table-responsive">
+            <table class="table table-sm align-middle table-saas mb-0">
+              <thead>
+                <tr>
+                  <th>Location / Neighborhood</th>
+                  <th>Area</th>
+                  <th>Estimate</th>
+                  <th>Date (UTC)</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for rec in recent_records %}
+                <tr>
+                  <td>{{ rec.address_summary or rec.neighborhood_label }}</td>
+                  <td>{{ "{:,.0f}".format(rec.living_area) }} sq ft</td>
+                  <td class="fw-bold text-emerald">{{ rec.formatted_price }}</td>
+                  <td class="small text-muted">{{ rec.created_at }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <p class="text-muted small mb-0">No private valuations saved yet. <a href="{{ url_for('main.predict_page') }}">Run a prediction</a>.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

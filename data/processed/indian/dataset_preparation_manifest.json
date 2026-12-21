@@ -1,0 +1,400 @@
+{
+  "generated_at_utc": "2026-12-20T01:25:00Z",
+  "sources": [
+    {
+      "dataset_name": "Housing Prices in Metropolitan Areas of India",
+      "slug": "ruchi798/housing-prices-in-metropolitan-areas-of-india",
+      "creator": "Ruchi Bhatia",
+      "source_url": "https://www.kaggle.com/datasets/ruchi798/housing-prices-in-metropolitan-areas-of-india",
+      "download_api_url": "https://www.kaggle.com/api/v1/datasets/download/ruchi798/housing-prices-in-metropolitan-areas-of-india",
+      "downloaded_at_utc": "2026-12-20T01:19:17Z",
+      "license": "CC0: Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_and_academic_use_permitted": true,
+      "archive_rel_path": "data/raw/regional/ruchi798_metro_india/housing-prices-in-metropolitan-areas-of-india.zip",
+      "archive_sha256": "245401620734eee2956a82d32b26ae0e4e1388cd4a9181a30f9ebe0233d40d90"
+    },
+    {
+      "dataset_name": "Bengaluru House price data",
+      "slug": "amitabhajoy/bengaluru-house-price-data",
+      "creator": "Amitabha Chakraborty",
+      "source_url": "https://www.kaggle.com/datasets/amitabhajoy/bengaluru-house-price-data",
+      "download_api_url": "https://www.kaggle.com/api/v1/datasets/download/amitabhajoy/bengaluru-house-price-data",
+      "downloaded_at_utc": "2026-12-20T01:19:19Z",
+      "license": "CC0: Public Domain",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution_required": false,
+      "commercial_and_academic_use_permitted": true,
+      "archive_rel_path": "data/raw/supplemental/amitabhajoy_bengaluru/bengaluru-house-price-data.zip",
+      "archive_sha256": "8f54877fd4e424f2bb86c1115c76f5e912a090e2810ca6aa57300e82ff76fa05"
+    },
+    {
+      "dataset_name": "Chennai Housing Sales Price (Excluded)",
+      "slug": "kunwar31/chennai-housing-sales-price",
+      "source_url": "https://www.kaggle.com/datasets/kunwar31/chennai-housing-sales-price",
+      "checked_at_utc": "2026-12-20T01:17:50Z",
+      "status": "EXCLUDED_HTTP_404_UNVERIFIABLE_LICENSE",
+      "reason": "Dataset URL returned HTTP 404 (HTML) and HTTP 403 (API view); license could not be verified."
+    }
+  ],
+  "raw_file_sha256": {
+    "data/raw/regional/ruchi798_metro_india/Bangalore.csv": "f5761534b2368fce3c85d70eefbb14c284e89ff8ca25c40434db332e8ee51f17",
+    "data/raw/regional/ruchi798_metro_india/Chennai.csv": "bce0bf94e90f711f81708ff91a173ea0b3054f5d8f8422342e0461ec8a89654a",
+    "data/raw/regional/ruchi798_metro_india/Delhi.csv": "b3e8f08362503b3f5824ad4a8b4d74fd0f5dffcc7cf0923dd4dfd6a148a51926",
+    "data/raw/regional/ruchi798_metro_india/Hyderabad.csv": "0eca93d7c19a78c6fbd7cce6d2984895fb3787236c86485cccc6c61e05dcf273",
+    "data/raw/regional/ruchi798_metro_india/Kolkata.csv": "1d0da80e1453dcf84755309b0196c44235cc0c336723698cdd71ff8ea3a2a31b",
+    "data/raw/regional/ruchi798_metro_india/Mumbai.csv": "d13fcb98f94684f03836f3cbcec369e2d21881a3fb28bae6daa347f559adc1bc",
+    "data/raw/supplemental/amitabhajoy_bengaluru/Bengaluru_House_Data.csv": "7b3e1361fcb64348d49eeb83d1e976738dc64bc978536df3438cf7b36f601b28"
+  },
+  "raw_files_unchanged_verified": true,
+  "per_file_cleaning_reports": {
+    "chennai_clean": {
+      "raw_rows": 5014,
+      "raw_columns": 40,
+      "clean_rows": 1589,
+      "clean_columns": 23,
+      "retention_pct": 31.69,
+      "detected_price_unit": "inr",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 707,
+      "corrupted_sentinel_9_rows_removed": 2539,
+      "semantic_duplicates_removed": 82,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 0,
+      "structural_outliers_removed": 0,
+      "extreme_ppsf_removed": 0,
+      "iqr_ppsf_outliers_removed": 97,
+      "cities": [
+        "Chennai"
+      ],
+      "unique_localities": 130,
+      "price_per_sqft_inr_summary": {
+        "min": 2850.0,
+        "median": 5298.0,
+        "mean": 5637.59,
+        "max": 13669.65
+      },
+      "price_inr_summary": {
+        "min": 2000000.0,
+        "median": 5610000.0,
+        "mean": 6882290.07,
+        "max": 45000000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\regional\\ruchi798_metro_india\\Chennai.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\chennai_clean.csv",
+      "post_clean_log_area_price_corr": 0.9011,
+      "cleaned_sha256": "077bd5c377da16f7b991c59c3fbd00178ab6d33843a694530552ab8e74fc4f0c",
+      "cleaned_rel_path": "data/processed/indian/chennai_clean.csv"
+    },
+    "bengaluru_metro_clean": {
+      "raw_rows": 6207,
+      "raw_columns": 40,
+      "clean_rows": 1539,
+      "clean_columns": 23,
+      "retention_pct": 24.79,
+      "detected_price_unit": "inr",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 686,
+      "corrupted_sentinel_9_rows_removed": 3904,
+      "semantic_duplicates_removed": 75,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 0,
+      "structural_outliers_removed": 0,
+      "extreme_ppsf_removed": 0,
+      "iqr_ppsf_outliers_removed": 3,
+      "cities": [
+        "Bengaluru"
+      ],
+      "unique_localities": 104,
+      "price_per_sqft_inr_summary": {
+        "min": 2499.5,
+        "median": 5224.37,
+        "mean": 5780.52,
+        "max": 20481.93
+      },
+      "price_inr_summary": {
+        "min": 2096000.0,
+        "median": 6986000.0,
+        "mean": 10195270.25,
+        "max": 202700000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\regional\\ruchi798_metro_india\\Bangalore.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\bengaluru_metro_clean.csv",
+      "post_clean_log_area_price_corr": 0.899,
+      "cleaned_sha256": "c0b049685c1d3f1ac5b2e6088f886167d9aea0b9f7c396f4f9a3a2c73b3561e6",
+      "cleaned_rel_path": "data/processed/indian/bengaluru_metro_clean.csv"
+    },
+    "delhi_clean": {
+      "raw_rows": 4998,
+      "raw_columns": 40,
+      "clean_rows": 1502,
+      "clean_columns": 23,
+      "retention_pct": 30.05,
+      "detected_price_unit": "inr",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 889,
+      "corrupted_sentinel_9_rows_removed": 2393,
+      "semantic_duplicates_removed": 214,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 0,
+      "structural_outliers_removed": 0,
+      "extreme_ppsf_removed": 0,
+      "iqr_ppsf_outliers_removed": 0,
+      "cities": [
+        "Delhi"
+      ],
+      "unique_localities": 103,
+      "price_per_sqft_inr_summary": {
+        "min": 2551.02,
+        "median": 7730.3,
+        "mean": 8011.84,
+        "max": 44000.0
+      },
+      "price_inr_summary": {
+        "min": 2000000.0,
+        "median": 9500000.0,
+        "mean": 11070669.76,
+        "max": 162500000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\regional\\ruchi798_metro_india\\Delhi.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\delhi_clean.csv",
+      "post_clean_log_area_price_corr": 0.8994,
+      "cleaned_sha256": "d7468faf35093fe6db6a50c48ebcf2f06e153cb7febc131f00177fe8dc1026a1",
+      "cleaned_rel_path": "data/processed/indian/delhi_clean.csv"
+    },
+    "hyderabad_clean": {
+      "raw_rows": 2518,
+      "raw_columns": 40,
+      "clean_rows": 1718,
+      "clean_columns": 23,
+      "retention_pct": 68.23,
+      "detected_price_unit": "inr",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 520,
+      "corrupted_sentinel_9_rows_removed": 84,
+      "semantic_duplicates_removed": 195,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 0,
+      "structural_outliers_removed": 0,
+      "extreme_ppsf_removed": 0,
+      "iqr_ppsf_outliers_removed": 1,
+      "cities": [
+        "Hyderabad"
+      ],
+      "unique_localities": 239,
+      "price_per_sqft_inr_summary": {
+        "min": 2000.0,
+        "median": 5096.79,
+        "mean": 5508.83,
+        "max": 16666.67
+      },
+      "price_inr_summary": {
+        "min": 2000000.0,
+        "median": 7841500.0,
+        "mean": 10158474.36,
+        "max": 80000000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\regional\\ruchi798_metro_india\\Hyderabad.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\hyderabad_clean.csv",
+      "post_clean_log_area_price_corr": 0.8952,
+      "cleaned_sha256": "a9765daef66425b369d06424b426d5b42ab51bd77a78f66ff4f75648ecb2926e",
+      "cleaned_rel_path": "data/processed/indian/hyderabad_clean.csv"
+    },
+    "kolkata_clean": {
+      "raw_rows": 6507,
+      "raw_columns": 40,
+      "clean_rows": 55,
+      "clean_columns": 23,
+      "retention_pct": 0.85,
+      "detected_price_unit": "inr",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 232,
+      "corrupted_sentinel_9_rows_removed": 6220,
+      "semantic_duplicates_removed": 0,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 0,
+      "structural_outliers_removed": 0,
+      "extreme_ppsf_removed": 0,
+      "iqr_ppsf_outliers_removed": 0,
+      "cities": [
+        "Kolkata"
+      ],
+      "unique_localities": 32,
+      "price_per_sqft_inr_summary": {
+        "min": 2199.8,
+        "median": 4000.0,
+        "mean": 4630.93,
+        "max": 9166.67
+      },
+      "price_inr_summary": {
+        "min": 2099000.0,
+        "median": 3990999.0,
+        "mean": 6393799.93,
+        "max": 45000000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\regional\\ruchi798_metro_india\\Kolkata.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\kolkata_clean.csv",
+      "post_clean_log_area_price_corr": 0.8288,
+      "cleaned_sha256": "5caa1ad43443c0a9dbbf0ba8080ed662cfb66eaba68ca8cde7888a0e77246372",
+      "cleaned_rel_path": "data/processed/indian/kolkata_clean.csv"
+    },
+    "mumbai_clean": {
+      "raw_rows": 7719,
+      "raw_columns": 40,
+      "clean_rows": 1085,
+      "clean_columns": 23,
+      "retention_pct": 14.06,
+      "detected_price_unit": "inr",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 794,
+      "corrupted_sentinel_9_rows_removed": 5769,
+      "semantic_duplicates_removed": 70,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 0,
+      "structural_outliers_removed": 0,
+      "extreme_ppsf_removed": 0,
+      "iqr_ppsf_outliers_removed": 1,
+      "cities": [
+        "Mumbai"
+      ],
+      "unique_localities": 236,
+      "price_per_sqft_inr_summary": {
+        "min": 2050.0,
+        "median": 9836.07,
+        "mean": 12802.3,
+        "max": 91960.06
+      },
+      "price_inr_summary": {
+        "min": 2000000.0,
+        "median": 10000000.0,
+        "mean": 15487983.4,
+        "max": 360000000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\regional\\ruchi798_metro_india\\Mumbai.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\mumbai_clean.csv",
+      "post_clean_log_area_price_corr": 0.7859,
+      "cleaned_sha256": "628a587151a224de0e055bfaed8d189e089083a3541f3c120507c1bfa14efa26",
+      "cleaned_rel_path": "data/processed/indian/mumbai_clean.csv"
+    },
+    "bengaluru_supplemental_clean": {
+      "raw_rows": 13320,
+      "raw_columns": 9,
+      "clean_rows": 12264,
+      "clean_columns": 23,
+      "retention_pct": 92.07,
+      "detected_price_unit": "lakhs",
+      "dropped_leakage_columns": [],
+      "exact_duplicates_removed": 529,
+      "corrupted_sentinel_9_rows_removed": 0,
+      "semantic_duplicates_removed": 355,
+      "ruchi_sentinel_9_replaced": 0,
+      "non_residential_removed": 0,
+      "invalid_area_values": 0,
+      "invalid_price_values": 0,
+      "core_bounds_rejected": 22,
+      "structural_outliers_removed": 80,
+      "extreme_ppsf_removed": 9,
+      "iqr_ppsf_outliers_removed": 61,
+      "cities": [
+        "Bengaluru"
+      ],
+      "unique_localities": 1263,
+      "price_per_sqft_inr_summary": {
+        "min": 1135.58,
+        "median": 5477.34,
+        "mean": 6597.49,
+        "max": 27857.14
+      },
+      "price_inr_summary": {
+        "min": 800000.0,
+        "median": 7300000.0,
+        "mean": 11108003.06,
+        "max": 234000000.0
+      },
+      "source_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\raw\\supplemental\\amitabhajoy_bengaluru\\Bengaluru_House_Data.csv",
+      "cleaned_csv": "C:\\Users\\mdash\\OneDrive\\Pictures\\Desktop\\House_price_predictor\\data\\processed\\indian\\bengaluru_supplemental_clean.csv",
+      "post_clean_log_area_price_corr": 0.7835,
+      "cleaned_sha256": "bc3fe5dbc1099e9b8c43c1c304b8a5710626dabeea91cf31e0133f1ba809a33b",
+      "cleaned_rel_path": "data/processed/indian/bengaluru_supplemental_clean.csv"
+    }
+  },
+  "combined_datasets": {
+    "bengaluru_clean": {
+      "input_rows": 13803,
+      "cross_dataset_duplicates_removed": 54,
+      "combined_rows": 13749,
+      "city_counts": {
+        "Bengaluru": 13749
+      },
+      "region_counts": {
+        "in_other": 13749
+      },
+      "cleaned_rel_path": "data/processed/indian/bengaluru_clean.csv",
+      "cleaned_sha256": "e9ada09c88895dc09fb5654e857cc517c92f839749f8093f0764f645b4e115a2",
+      "post_clean_log_area_price_corr": 0.7921
+    },
+    "india_other_multicity_clean": {
+      "input_rows": 18109,
+      "cross_dataset_duplicates_removed": 0,
+      "combined_rows": 18109,
+      "city_counts": {
+        "Bengaluru": 13749,
+        "Hyderabad": 1718,
+        "Delhi": 1502,
+        "Mumbai": 1085,
+        "Kolkata": 55
+      },
+      "region_counts": {
+        "in_other": 18109
+      },
+      "cleaned_rel_path": "data/processed/indian/india_other_multicity_clean.csv",
+      "cleaned_sha256": "07bfe1f0da0a2ef2db3ad34fa6b7de922ff4bfef1901c95fdc7befa8fe546075"
+    },
+    "india_all_cities_clean": {
+      "input_rows": 19698,
+      "cross_dataset_duplicates_removed": 0,
+      "combined_rows": 19698,
+      "city_counts": {
+        "Bengaluru": 13749,
+        "Hyderabad": 1718,
+        "Chennai": 1589,
+        "Delhi": 1502,
+        "Mumbai": 1085,
+        "Kolkata": 55
+      },
+      "region_counts": {
+        "in_other": 18109,
+        "in_tn_chennai": 1589
+      },
+      "cleaned_rel_path": "data/processed/indian/india_all_cities_clean.csv",
+      "cleaned_sha256": "71acf37e09e0bfd27dcf9340f11d2308e4973d8eaa19c630744ab7a8a7da8346"
+    }
+  },
+  "regional_pipeline_compatibility": {
+    "in_tn_chennai_valid_rows": 1589,
+    "in_tn_chennai_sample_feature_width": 44,
+    "in_tn_chennai_has_nan": false,
+    "in_other_valid_rows": 18109,
+    "in_other_sample_feature_width": 69,
+    "in_other_has_nan": false
+  }
+}

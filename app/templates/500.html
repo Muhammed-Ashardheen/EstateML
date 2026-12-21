@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Server Error | EstateML{% endblock %}
+{% block content %}
+<section class="py-5 text-center">
+  <div class="container py-5">
+    <h1 class="display-4 fw-bold text-danger">500</h1>
+    <h4 class="fw-bold mb-3">Something Went Wrong</h4>
+    <p class="text-muted mb-4">An unexpected server error occurred. Please try again shortly.</p>
+    <a href="{{ url_for('main.index') }}" class="btn btn-primary-saas">Return Home</a>
+  </div>
+</section>
+{% endblock %}

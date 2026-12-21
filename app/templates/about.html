@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}About AI &amp; Regional Architecture | EstateML{% endblock %}
+
+{% block content %}
+<div class="page-header-strip">
+  <div class="container">
+    <span class="text-emerald fw-bold text-uppercase small">Architecture, Location Intelligence &amp; ML Governance</span>
+    <h1 class="fw-bold mt-1 mb-1 text-forest">About EstateML Platform</h1>
+    <p class="text-muted mb-0" style="max-width: 820px;">
+      Full-stack AI/ML property valuation platform combining leakage-free Scikit-learn &amp; XGBoost regression, OpenStreetMap location intelligence, multi-user authentication, and regional dataset governance.
+    </p>
+  </div>
+</div>
+
+<section class="py-5">
+  <div class="container">
+    <div class="row g-4 mb-4">
+      <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+          <h5 class="fw-bold mb-3 text-forest">Machine Learning &amp; Local Explainability</h5>
+          <ol class="ps-3 mb-0 text-secondary">
+            <li class="mb-2"><strong>Baseline Dataset:</strong> Kaggle Ames, Iowa residential transactions (1,460 records, 81 columns).</li>
+            <li class="mb-2"><strong>Leakage-Free Pipeline:</strong> 80/20 train-validation split before any imputer, scaler, or encoder is fitted.</li>
+            <li class="mb-2"><strong>Multi-Model Benchmark:</strong> Compares Linear Regression, Decision Tree, Random Forest, Gradient Boosting, and XGBoost via validation RMSE &amp; 5-fold CV.</li>
+            <li class="mb-2"><strong>Local &amp; Global XAI:</strong> Global permutation importance plus per-prediction counterfactual dollar attribution ("Why this estimate?").</li>
+            <li class="mb-0"><strong>Distribution Monitoring:</strong> Flags extreme tail inputs and widens statistical RMSE uncertainty intervals automatically.</li>
+          </ol>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+          <h5 class="fw-bold mb-3 text-forest">Regional &amp; Indian Real Estate Governance</h5>
+          <p class="text-secondary small">
+            The active baseline model is trained strictly on <strong>{{ dataset_profile.region }}</strong> (USD) and is explicitly labeled as a demonstration baseline. It is <strong>never</strong> presented as an Indian valuation model.
+          </p>
+          <p class="text-secondary small">
+            EstateML includes a dedicated regional training pipeline (<code>src/regional_pipeline.py</code>) supporting <strong>Salem, Tamil Nadu</strong>, <strong>Chennai, Tamil Nadu</strong>, <strong>Coimbatore, Tamil Nadu</strong>, and other Indian cities. Predictions for Indian cities remain disabled until an authorized, legally usable CSV dataset is trained.
+          </p>
+          {% if model_info and model_info.best_model_name %}
+          <div class="p-3 rounded-3 bg-mint-soft">
+            <div class="small text-muted">Active Baseline Pipeline ({{ model_info.model_version }})</div>
+            <div class="fw-bold text-emerald">{{ model_info.best_model_name }}</div>
+            <div class="small text-secondary mt-1">
+              Validation R²: <strong>{{ "%.4f"|format(model_info.best_validation_metrics.r2) }}</strong> &bull;
+              Validation RMSE: <strong>${{ "{:,.2f}".format(model_info.best_validation_metrics.rmse) }}</strong> &bull;
+              5-Fold CV R²: <strong>{{ "%.4f"|format(model_info.best_cv_metrics.cv_r2_mean) }}</strong>
+            </div>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <div class="saas-card p-4">
+      <h5 class="fw-bold mb-3 text-forest">Full-Stack Production Capabilities</h5>
+      <div class="row g-3 text-secondary small">
+        <div class="col-md-3">
+          <strong class="text-forest d-block mb-1">Location Intelligence</strong>
+          Browser GPS (separated from property pin), OpenStreetMap Leaflet map, address autocomplete, and forward/reverse geocoding.
+        </div>
+        <div class="col-md-3">
+          <strong class="text-forest d-block mb-1">Relational DB &amp; Migrations</strong>
+          7 normalized tables (<code>users</code>, <code>locations</code>, <code>properties</code>, <code>predictions</code>, <code>prediction_history</code>, <code>feedback</code>, <code>model_versions</code>) + PostgreSQL DDL.
+        </div>
+        <div class="col-md-3">
+          <strong class="text-forest d-block mb-1">Auth &amp; Privacy</strong>
+          Scrypt password hashing, session rotation, CSRF protection, sliding-window rate limiting, and per-user private history isolation.
+        </div>
+        <div class="col-md-3">
+          <strong class="text-forest d-block mb-1">Deployment Ready</strong>
+          WSGI entrypoint, Waitress/Gunicorn support, Dockerfile, health probes (<code>/api/health</code>), and comprehensive Pytest coverage.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

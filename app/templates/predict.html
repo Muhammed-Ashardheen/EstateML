@@ -1,0 +1,446 @@
+{% extends "base.html" %}
+{% block title %}Predict House Price &amp; Location Intelligence | EstateML{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+{% endblock %}
+
+{% block content %}
+<div class="page-header-strip">
+  <div class="container">
+    <div class="row align-items-end gy-3">
+      <div class="col-lg-7">
+        <span class="text-emerald fw-bold text-uppercase small">Real-Time ML Inference &amp; Location Intelligence</span>
+        <h1 class="fw-bold mt-1 mb-1 text-forest">Property Price Estimator</h1>
+        <p class="text-muted mb-0">
+          Select a regional model, pin the property location on the map, and enter structural specifications for an explainable ML valuation.
+        </p>
+      </div>
+      <div class="col-lg-5 text-lg-end">
+        <div class="d-inline-flex flex-wrap gap-2" role="group" aria-label="Sample property presets">
+          <button type="button" class="btn btn-sm btn-outline-saas preset-btn" data-preset="starter">
+            <i class="bi bi-house me-1"></i>Starter Home
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-saas preset-btn active-preset" data-preset="family">
+            <i class="bi bi-house-door me-1"></i>Family Home
+          </button>
+          <button type="button" class="btn btn-sm btn-outline-saas preset-btn" data-preset="luxury">
+            <i class="bi bi-gem me-1"></i>Luxury Home
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="py-4 py-md-5">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+      <!-- Form Column -->
+      <div class="col-lg-7">
+        <div class="saas-card p-4">
+          <div id="formErrorBanner" class="alert alert-danger d-none" role="alert" aria-live="assertive"></div>
+
+          <form id="predictionForm" novalidate>
+            <!-- Regional Dataset Selector -->
+            <div class="form-section-title">
+              <i class="bi bi-globe-central-south-asia text-emerald"></i>
+              <span>1. Regional Valuation Market</span>
+            </div>
+            <div class="row g-3 mb-4 align-items-center">
+              <div class="col-md-8">
+                <label for="region_id" class="form-label fw-semibold">Target Regional ML Model</label>
+                <select class="form-select" id="region_id" name="region_id">
+                  {% for reg in options.regional_catalog %}
+                  <option
+                    value="{{ reg.id }}"
+                    data-available="{{ 'true' if reg.model_available else 'false' }}"
+                    data-currency="{{ reg.currency_code }}"
+                    {% if reg.id == 'ames_iowa' %}selected{% endif %}
+                  >
+                    {{ reg.region }} ({{ reg.currency_code }}) — {{ 'Active Demo Baseline' if reg.is_demo_baseline else ('Trained Model Ready' if reg.model_available else 'Dataset Pending — Disabled') }}
+                  </option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" data-error-for="region_id"></div>
+              </div>
+              <div class="col-md-4">
+                <div id="regionAvailabilityBadge" class="p-2 rounded-3 bg-mint-soft text-center small fw-semibold text-forest mt-md-4">
+                  <i class="bi bi-check-circle-fill text-emerald me-1"></i>Ames Demo Active (USD)
+                </div>
+              </div>
+
+              <div id="indianPredictionFields" class="d-none mb-4">
+                <div class="form-section-title">
+                  <i class="bi bi-geo-alt-fill text-emerald"></i>
+                  <span>Indian Market Input (v1.0.0)</span>
+                </div>
+                <div class="row g-3">
+                  <div class="col-md-4">
+                    <label for="indian_city" class="form-label fw-semibold">City <span class="text-danger">*</span></label>
+                    <select class="form-select" id="indian_city" name="city">
+                      <option value="">Select city</option>
+                      {% for city in options.indian_supported_cities %}
+                      <option value="{{ city }}">{{ city }}</option>
+                      {% endfor %}
+                    </select>
+                    <div class="invalid-feedback" data-error-for="city"></div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="indian_locality" class="form-label fw-semibold">Locality <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="indian_locality" name="locality" placeholder="Anna Nagar / Whitefield" />
+                    <div class="invalid-feedback" data-error-for="locality"></div>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="indian_property_type" class="form-label fw-semibold">Property Type</label>
+                    <select class="form-select" id="indian_property_type" name="property_type">
+                      {% for property_type in options.indian_property_types %}
+                      <option value="{{ property_type }}">{{ property_type }}</option>
+                      {% endfor %}
+                    </select>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="indian_area" class="form-label fw-semibold">Built-up Area (sq ft)</label>
+                    <input type="number" class="form-control" id="indian_area" name="builtup_area_sqft" min="150" max="35000" step="10" value="1200" />
+                    <div class="invalid-feedback" data-error-for="living_area"></div>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="indian_bedrooms" class="form-label fw-semibold">Bedrooms</label>
+                    <input type="number" class="form-control" id="indian_bedrooms" name="bedrooms" min="1" max="15" value="2" />
+                    <div class="invalid-feedback" data-error-for="bedrooms"></div>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="indian_bathrooms" class="form-label fw-semibold">Bathrooms</label>
+                    <input type="number" class="form-control" id="indian_bathrooms" name="bathrooms" min="1" max="18" step="1" value="2" />
+                    <div class="invalid-feedback" data-error-for="bathrooms"></div>
+                  </div>
+                  <div class="col-md-3">
+                    <label for="indian_balconies" class="form-label fw-semibold">Balconies</label>
+                    <input type="number" class="form-control" id="indian_balconies" name="balconies" min="0" max="10" step="1" value="1" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="indian_parking" class="form-label fw-semibold">Parking</label>
+                    <input type="number" class="form-control" id="indian_parking" name="parking" min="0" max="10" step="1" value="1" />
+                  </div>
+                  <div class="col-md-4">
+                    <label for="indian_resale" class="form-label fw-semibold">Listing Type</label>
+                    <select class="form-select" id="indian_resale" name="resale">
+                      <option value="0">New / primary listing</option>
+                      <option value="1">Resale listing</option>
+                    </select>
+                  </div>
+                  <div class="col-md-4">
+                    <label for="indian_amenities" class="form-label fw-semibold">Amenities</label>
+                    <input type="text" class="form-control" id="indian_amenities" name="amenities" placeholder="Lift, Gymnasium, 24x7 Security" />
+                  </div>
+                </div>
+                <div class="alert alert-warning py-2 px-3 small mt-3 mb-0">
+                  Estimates use public listing asking prices, not registered sale deeds. The 80% interval is empirical and not a guaranteed market value.
+                </div>
+              </div>
+              <div id="regionalUnavailableNotice" class="col-12 d-none">
+                <div class="alert alert-warning py-2 px-3 small mb-0">
+                  <i class="bi bi-shield-exclamation me-1"></i>
+                  <strong>Verified Regional Dataset Required:</strong> EstateML never misapplies the Ames, Iowa (USD) model to Indian cities or fabricates prices. Train an authorized CSV with <code>python -m src.regional_pipeline --region &lt;id&gt;</code> to unlock this market.
+                </div>
+              </div>
+            </div>
+
+            <!-- Location Intelligence & Interactive Map -->
+            <div class="form-section-title">
+              <i class="bi bi-pin-map-fill text-emerald"></i>
+              <span>2. Property Location Intelligence (Optional Map / Address Pin)</span>
+            </div>
+            <div class="mb-4">
+              <div id="locationStatusAlert" class="d-none" role="status"></div>
+
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <div class="location-search-wrap flex-grow-1">
+                  <input
+                    type="text"
+                    id="locationSearchInput"
+                    class="form-control"
+                    placeholder="Search neighborhood, locality, city, or ZIP (e.g., College Creek Ames, Fairlands Salem, Adyar Chennai)..."
+                    autocomplete="off"
+                  />
+                  <div id="locationAutocomplete" class="location-autocomplete-menu d-none"></div>
+                </div>
+                <button type="button" id="geocodeSearchBtn" class="btn btn-outline-saas">
+                  <i class="bi bi-search me-1"></i>Lookup
+                </button>
+              </div>
+
+              <div class="d-flex flex-wrap gap-2 mb-2">
+                <button type="button" id="detectGpsBtn" class="btn btn-sm btn-outline-saas">
+                  <i class="bi bi-crosshair me-1"></i>Detect My GPS (View Map)
+                </button>
+                <button type="button" id="applyGpsToPinBtn" class="btn btn-sm btn-outline-saas d-none">
+                  <i class="bi bi-geo-fill text-emerald me-1"></i>Use My GPS as Property Pin
+                </button>
+                <button type="button" id="clearLocationBtn" class="btn btn-sm btn-outline-saas ms-auto">
+                  <i class="bi bi-x-circle me-1"></i>Clear Pin
+                </button>
+              </div>
+
+              <div id="propertyMap" class="property-map-box mb-3" aria-label="Interactive property location map"></div>
+
+              <div class="row g-2">
+                <div class="col-md-6">
+                  <label for="loc_formatted_address" class="form-label small fw-semibold mb-1">Selected Property Address</label>
+                  <input type="text" id="loc_formatted_address" class="form-control form-control-sm" placeholder="Click map or search address above" readonly />
+                </div>
+                <div class="col-6 col-md-3">
+                  <label for="loc_city" class="form-label small fw-semibold mb-1">City</label>
+                  <input type="text" id="loc_city" class="form-control form-control-sm" placeholder="City" />
+                </div>
+                <div class="col-6 col-md-3">
+                  <label for="loc_state" class="form-label small fw-semibold mb-1">State</label>
+                  <input type="text" id="loc_state" class="form-control form-control-sm" placeholder="State" />
+                </div>
+                <div class="col-4">
+                  <label for="loc_postal_code" class="form-label small fw-semibold mb-1">Postal Code</label>
+                  <input type="text" id="loc_postal_code" class="form-control form-control-sm" placeholder="ZIP / PIN" />
+                </div>
+                <div class="col-4">
+                  <label for="loc_latitude" class="form-label small fw-semibold mb-1">Latitude</label>
+                  <input type="number" step="0.000001" id="loc_latitude" class="form-control form-control-sm" placeholder="e.g. 42.0218" />
+                </div>
+                <div class="col-4">
+                  <label for="loc_longitude" class="form-label small fw-semibold mb-1">Longitude</label>
+                  <input type="number" step="0.000001" id="loc_longitude" class="form-control form-control-sm" placeholder="e.g. -93.6855" />
+                </div>
+                <input type="hidden" id="loc_country" value="" />
+              </div>
+              <div class="invalid-feedback d-block" data-error-for="location"></div>
+            </div>
+
+            <div id="amesPredictionFields">
+            <!-- Section 3: Ames Structural Specs -->
+            <div class="form-section-title">
+              <i class="bi bi-building text-emerald"></i>
+              <span>3. Building Structure &amp; Neighborhood</span>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="neighborhood" class="form-label fw-semibold">Neighborhood <span class="text-danger">*</span></label>
+                <select class="form-select" id="neighborhood" name="neighborhood" required>
+                  {% for n in options.neighborhoods %}
+                    <option value="{{ n.code }}" {% if n.code == 'CollgCr' %}selected{% endif %}>{{ n.label }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" data-error-for="neighborhood"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="house_type" class="form-label fw-semibold">House Type</label>
+                <select class="form-select" id="house_type" name="house_type">
+                  {% for ht in options.house_types %}
+                    <option value="{{ ht.code }}" {% if ht.code == '1Fam' %}selected{% endif %}>{{ ht.label }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" data-error-for="house_type"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="living_area" class="form-label fw-semibold">Living Area (sq ft) <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="living_area" name="living_area" min="200" max="15000" step="10" value="1850" required />
+                <div class="invalid-feedback" data-error-for="living_area"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="floors" class="form-label fw-semibold">Number of Floors</label>
+                <input type="number" class="form-control" id="floors" name="floors" min="1" max="4" value="2" />
+                <div class="invalid-feedback" data-error-for="floors"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="basement_area" class="form-label fw-semibold">Basement Area (sq ft)</label>
+                <input type="number" class="form-control" id="basement_area" name="basement_area" min="0" max="10000" step="10" value="900" />
+                <div class="invalid-feedback" data-error-for="basement_area"></div>
+              </div>
+            </div>
+
+            <!-- Section 4: Quality & Rooms -->
+            <div class="form-section-title">
+              <i class="bi bi-sliders text-emerald"></i>
+              <span>4. Quality, Rooms &amp; Condition</span>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center">
+                  <label for="overall_quality" class="form-label fw-semibold mb-1">Overall Quality <span class="text-danger">*</span></label>
+                  <span id="qualBadge" class="badge badge-emerald">7 / 10</span>
+                </div>
+                <input type="number" class="form-control" id="overall_quality" name="overall_quality" min="1" max="10" value="7" required />
+                <div class="form-text">1 = Poor, 10 = Very Excellent</div>
+                <div class="invalid-feedback" data-error-for="overall_quality"></div>
+              </div>
+
+              <div class="col-md-4">
+                <div class="d-flex justify-content-between align-items-center">
+                  <label for="overall_condition" class="form-label fw-semibold mb-1">Overall Condition</label>
+                  <span id="condBadge" class="badge badge-emerald">5 / 10</span>
+                </div>
+                <input type="number" class="form-control" id="overall_condition" name="overall_condition" min="1" max="10" value="5" />
+                <div class="invalid-feedback" data-error-for="overall_condition"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="exterior_quality" class="form-label fw-semibold">Exterior Quality</label>
+                <select class="form-select" id="exterior_quality" name="exterior_quality">
+                  {% for eq in options.exterior_qualities %}
+                    <option value="{{ eq.code }}" {% if eq.code == 'Gd' %}selected{% endif %}>{{ eq.label }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" data-error-for="exterior_quality"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="bedrooms" class="form-label fw-semibold">Bedrooms <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="bedrooms" name="bedrooms" min="0" max="15" value="3" required />
+                <div class="invalid-feedback" data-error-for="bedrooms"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="full_bathrooms" class="form-label fw-semibold">Full Bathrooms <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="full_bathrooms" name="full_bathrooms" min="0" max="8" value="2" required />
+                <div class="invalid-feedback" data-error-for="full_bathrooms"></div>
+              </div>
+
+              <div class="col-md-4">
+                <label for="half_bathrooms" class="form-label fw-semibold">Half Bathrooms</label>
+                <input type="number" class="form-control" id="half_bathrooms" name="half_bathrooms" min="0" max="6" value="1" />
+                <div class="invalid-feedback" data-error-for="half_bathrooms"></div>
+              </div>
+            </div>
+
+            <!-- Section 5: Garage & Timeline -->
+            <div class="form-section-title">
+              <i class="bi bi-car-front text-emerald"></i>
+              <span>5. Garage &amp; Construction Timeline</span>
+            </div>
+            <div class="row g-3 mb-4">
+              <div class="col-md-6">
+                <label for="garage_type" class="form-label fw-semibold">Garage Type</label>
+                <select class="form-select" id="garage_type" name="garage_type">
+                  {% for gt in options.garage_types %}
+                    <option value="{{ gt.code }}" {% if gt.code == 'Attchd' %}selected{% endif %}>{{ gt.label }}</option>
+                  {% endfor %}
+                </select>
+                <div class="invalid-feedback" data-error-for="garage_type"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="garage_capacity" class="form-label fw-semibold">Garage Capacity (Cars)</label>
+                <input type="number" class="form-control" id="garage_capacity" name="garage_capacity" min="0" max="6" value="2" />
+                <div class="invalid-feedback" data-error-for="garage_capacity"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="year_built" class="form-label fw-semibold">Year Built <span class="text-danger">*</span></label>
+                <input type="number" class="form-control" id="year_built" name="year_built" min="1850" max="{{ options.max_year }}" value="2005" required />
+                <div class="invalid-feedback" data-error-for="year_built"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label for="year_remodeled" class="form-label fw-semibold">Year Remodeled (Optional)</label>
+                <input type="number" class="form-control" id="year_remodeled" name="year_remodeled" min="1850" max="{{ options.max_year }}" value="2006" />
+                <div class="form-text">Leave blank if never remodeled</div>
+                <div class="invalid-feedback" data-error-for="year_remodeled"></div>
+              </div>
+            </div>
+            </div>
+
+            <div class="d-grid d-sm-flex gap-2">
+              <button type="submit" id="predictBtn" class="btn btn-primary-saas btn-lg flex-grow-1">
+                <span class="btn-label"><i class="bi bi-magic me-1"></i> Generate ML Valuation</span>
+                <span class="btn-spinner d-none">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Running Regional ML Pipeline...
+                </span>
+              </button>
+              <button type="reset" class="btn btn-outline-saas btn-lg">Reset</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- Sticky Result Column -->
+      <div class="col-lg-5 sticky-result-panel">
+        <div id="resultPlaceholder" class="saas-card p-5 text-center">
+          <div class="mb-3">
+            <span class="brand-icon mx-auto" style="width: 58px; height: 58px; font-size: 1.5rem;">
+              <i class="bi bi-graph-up-arrow"></i>
+            </span>
+          </div>
+          <h4 class="fw-bold text-forest">Ready for Real-Time Valuation</h4>
+          <p class="text-muted mb-0">
+            Select a property pin on the OpenStreetMap panel or choose a sample preset, then click <strong>Generate ML Valuation</strong> to view the predicted price, uncertainty interval, and local AI explanations.
+          </p>
+        </div>
+
+        <div id="resultCard" class="d-none fade-up" aria-live="polite">
+          <div class="result-highlight-card mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <span class="badge bg-white text-forest fw-bold" id="resCurrencyBadge">Estimated Selling Price (USD)</span>
+              <span id="resModelBadge" class="small fw-semibold" style="color: var(--mint-200);"></span>
+            </div>
+            <div id="resFormattedPrice" class="result-price mb-1">$0</div>
+            <div id="resRangeText" class="small mb-2" style="color: var(--mint-100);"></div>
+            <div id="resLocationLine" class="small mb-3 d-none" style="color: #d1fae5;"></div>
+
+            <div class="result-disclaimer-box">
+              <div class="small fw-semibold mb-1"><i class="bi bi-exclamation-triangle me-1"></i> Statistical Valuation Notice</div>
+              <div id="resDisclaimer" class="small" style="color: rgba(255,255,255,0.88);"></div>
+              <div id="resTimestamp" class="mt-2 opacity-75" style="font-size: 0.72rem;"></div>
+            </div>
+          </div>
+
+          <div id="resMonitoringWarnings" class="alert alert-warning py-2 px-3 small d-none mb-3"></div>
+
+          <!-- Local Explainable AI Factors -->
+          <div id="resFactorsCard" class="saas-card p-4 mb-3 d-none">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h6 class="fw-bold mb-0 text-forest"><i class="bi bi-lightbulb-fill text-emerald me-1"></i>Why This Estimate? (Local XAI)</h6>
+              <span class="badge badge-emerald">vs. Dataset Baseline</span>
+            </div>
+            <p class="text-muted mb-3" style="font-size: 0.76rem;">
+              Counterfactual impact of your inputs relative to typical training properties (describes model sensitivity, not causal guarantee):
+            </p>
+            <div id="resFactorsList" class="d-flex flex-column gap-2 small"></div>
+          </div>
+
+          <!-- Property Summary & Feedback -->
+          <div class="saas-card p-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6 class="fw-bold mb-0 text-forest">Property Summary</h6>
+              <a href="{{ url_for('main.history_page') }}" class="btn btn-sm btn-outline-saas">
+                View History <i class="bi bi-arrow-right ms-1"></i>
+              </a>
+            </div>
+            <div id="resSummaryGrid" class="row g-2 small mb-3"></div>
+
+            <div class="border-top pt-3 mt-2">
+              <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                <span class="small text-muted fw-semibold">Rate valuation helpfulness:</span>
+                <div class="btn-group btn-group-sm" id="feedbackStars" role="group" aria-label="Rate prediction">
+                  {% for star in [1, 2, 3, 4, 5] %}
+                  <button type="button" class="btn btn-outline-saas feedback-star-btn" data-rating="{{ star }}">{{ star }} ★</button>
+                  {% endfor %}
+                </div>
+              </div>
+              <div id="feedbackAck" class="small text-emerald mt-1 d-none"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script src="{{ url_for('static', filename='js/location.js') }}"></script>
+<script src="{{ url_for('static', filename='js/prediction.js') }}"></script>
+{% endblock %}

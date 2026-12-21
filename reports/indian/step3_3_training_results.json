@@ -1,0 +1,1312 @@
+{
+  "audit": {
+    "files": {
+      "chennai_clean.csv": {
+        "path": "data/processed/indian/chennai_clean.csv",
+        "sha256": "077bd5c377da16f7b991c59c3fbd00178ab6d33843a694530552ab8e74fc4f0c",
+        "rows": 1589,
+        "columns": 23,
+        "exact_duplicates": 0,
+        "cities": {
+          "Chennai": 1589
+        }
+      },
+      "bengaluru_clean.csv": {
+        "path": "data/processed/indian/bengaluru_clean.csv",
+        "sha256": "e9ada09c88895dc09fb5654e857cc517c92f839749f8093f0764f645b4e115a2",
+        "rows": 13749,
+        "columns": 23,
+        "exact_duplicates": 0,
+        "cities": {
+          "Bengaluru": 13749
+        }
+      },
+      "india_other_multicity_clean.csv": {
+        "path": "data/processed/indian/india_other_multicity_clean.csv",
+        "sha256": "07bfe1f0da0a2ef2db3ad34fa6b7de922ff4bfef1901c95fdc7befa8fe546075",
+        "rows": 18109,
+        "columns": 23,
+        "exact_duplicates": 0,
+        "cities": {
+          "Bengaluru": 13749,
+          "Hyderabad": 1718,
+          "Delhi": 1502,
+          "Mumbai": 1085,
+          "Kolkata": 55
+        }
+      },
+      "india_all_cities_clean.csv": {
+        "path": "data/processed/indian/india_all_cities_clean.csv",
+        "sha256": "71acf37e09e0bfd27dcf9340f11d2308e4973d8eaa19c630744ab7a8a7da8346",
+        "rows": 19698,
+        "columns": 23,
+        "exact_duplicates": 0,
+        "cities": {
+          "Bengaluru": 13749,
+          "Hyderabad": 1718,
+          "Chennai": 1589,
+          "Delhi": 1502,
+          "Mumbai": 1085,
+          "Kolkata": 55
+        }
+      }
+    },
+    "cross_dataset": {
+      "chennai_overlap_with_other_multicity": 0,
+      "bengaluru_rows_missing_from_other_multicity": 0,
+      "all_cities_equals_chennai_union_other": true,
+      "all_cities_rows": 19698,
+      "chennai_plus_other_rows": 19698
+    },
+    "source_mix": [
+      {
+        "city": "Bengaluru",
+        "source": "amitabhajoy_bengaluru",
+        "rows": 12213
+      },
+      {
+        "city": "Bengaluru",
+        "source": "ruchi798_metro",
+        "rows": 1536
+      },
+      {
+        "city": "Chennai",
+        "source": "ruchi798_metro",
+        "rows": 1589
+      },
+      {
+        "city": "Delhi",
+        "source": "ruchi798_metro",
+        "rows": 1502
+      },
+      {
+        "city": "Hyderabad",
+        "source": "ruchi798_metro",
+        "rows": 1718
+      },
+      {
+        "city": "Kolkata",
+        "source": "ruchi798_metro",
+        "rows": 55
+      },
+      {
+        "city": "Mumbai",
+        "source": "ruchi798_metro",
+        "rows": 1085
+      }
+    ],
+    "heterogeneity_fixes": {
+      "amitabhajoy_parking_placeholder_zero_to_nan": 12213,
+      "ruchi798_bathrooms_imputed_equal_bedrooms_to_nan": 7485,
+      "ruchi798_null_amenities_to_known_empty": 1001
+    },
+    "same_core_features_different_price_rows": 6189,
+    "unique_city_localities": 2044,
+    "price_inr": {
+      "count": 19698.0,
+      "mean": 10838054.790080212,
+      "std": 12694077.105949895,
+      "min": 800000.0,
+      "25%": 4872250.0,
+      "50%": 7200000.0,
+      "75%": 12100000.0,
+      "max": 360000000.0
+    },
+    "leakage_columns_present": []
+  },
+  "split": {
+    "strategy": "City-stratified 70/15/15 split of property clusters (city|locality|property_type|bedrooms|area rounded to 25 sq.ft); a cluster never spans two splits. Seed=42.",
+    "rows": {
+      "train": 14133,
+      "val": 2962,
+      "test": 2603
+    },
+    "rows_by_city": {
+      "Bengaluru": {
+        "test": 1652,
+        "train": 10019,
+        "val": 2078
+      },
+      "Chennai": {
+        "test": 248,
+        "train": 1067,
+        "val": 274
+      },
+      "Delhi": {
+        "test": 174,
+        "train": 1145,
+        "val": 183
+      },
+      "Hyderabad": {
+        "test": 288,
+        "train": 1187,
+        "val": 243
+      },
+      "Kolkata": {
+        "test": 9,
+        "train": 36,
+        "val": 10
+      },
+      "Mumbai": {
+        "test": 232,
+        "train": 679,
+        "val": 174
+      }
+    },
+    "cluster_overlap": {
+      "train_val": 0,
+      "train_test": 0,
+      "val_test": 0
+    },
+    "exact_feature_row_overlap_train_test": 0
+  },
+  "baselines": {
+    "GlobalMedianBaseline": {
+      "train": {
+        "n": 14133,
+        "r2": -0.08140758716667329,
+        "mae": 5977844.01662775,
+        "rmse": 13261434.213559877,
+        "medae": 2823000.0,
+        "mape_pct": 52.962517765280595,
+        "r2_log": -0.023294551912625083
+      },
+      "val": {
+        "n": 2962,
+        "r2": -0.08594062969479466,
+        "mae": 6271452.90344362,
+        "rmse": 13863078.334521877,
+        "medae": 2998000.0,
+        "mape_pct": 53.77499207099133,
+        "r2_log": -0.026524599494303747
+      }
+    },
+    "CityMedianBaseline": {
+      "train": {
+        "n": 14133,
+        "r2": -0.061407339354861756,
+        "mae": 5915315.535484327,
+        "rmse": 13138229.147472426,
+        "medae": 2854000.0,
+        "mape_pct": 54.907581722188525,
+        "r2_log": -0.0048279446597807585
+      },
+      "val": {
+        "n": 2962,
+        "r2": -0.06243275294735806,
+        "mae": 6169212.185685348,
+        "rmse": 13712207.024297517,
+        "medae": 3000000.0,
+        "mape_pct": 54.380506623606514,
+        "r2_log": 0.013984065467787188
+      }
+    }
+  },
+  "candidates": [
+    {
+      "model": "RandomForestRegressor",
+      "feature_set": "core",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 1,
+        "max_features": 0.5
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9390206322410454,
+        "mae": 1037958.5597234123,
+        "rmse": 3149105.770231802,
+        "medae": 414837.3731270991,
+        "mape_pct": 8.21280984301944,
+        "r2_log": 0.9731127163088977
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7175330048781413,
+        "mae": 3000218.2773377676,
+        "rmse": 7070343.131772971,
+        "medae": 1294256.0088781486,
+        "mape_pct": 24.755262285585598,
+        "r2_log": 0.8013940408764029
+      },
+      "fit_seconds": 1.9,
+      "train_val_r2_gap": 0.22148762736290406
+    },
+    {
+      "model": "RandomForestRegressor",
+      "feature_set": "core",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.5
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8288504107629386,
+        "mae": 1834806.6798960837,
+        "rmse": 5275744.072419237,
+        "medae": 738970.9524594918,
+        "mape_pct": 14.829354902513886,
+        "r2_log": 0.9149107545388647
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.720184162876798,
+        "mae": 2868720.5719569977,
+        "rmse": 7037084.755376153,
+        "medae": 1226474.2396317478,
+        "mape_pct": 23.29474777222608,
+        "r2_log": 0.8185542517958598
+      },
+      "fit_seconds": 1.5,
+      "train_val_r2_gap": 0.10866624788614065
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "feature_set": "core",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 1,
+        "max_features": 0.7
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9982463785344351,
+        "mae": 98952.39029042289,
+        "rmse": 534027.6152517847,
+        "medae": 3.4831464290618896e-07,
+        "mape_pct": 1.130922369220725,
+        "r2_log": 0.9953016524307318
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.6858119555211154,
+        "mae": 3197305.6778445407,
+        "rmse": 7456782.293860907,
+        "medae": 1358749.366219851,
+        "mape_pct": 26.7931798980752,
+        "r2_log": 0.774174528676616
+      },
+      "fit_seconds": 1.9,
+      "train_val_r2_gap": 0.3124344230133197
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "feature_set": "core",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.7
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8123406315046348,
+        "mae": 1982413.0985818063,
+        "rmse": 5524346.5458839005,
+        "medae": 816005.7032984067,
+        "mape_pct": 16.088640717083578,
+        "r2_log": 0.9034974514863602
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7145474704287358,
+        "mae": 2846524.2829687563,
+        "rmse": 7107609.907990543,
+        "medae": 1194588.329365835,
+        "mape_pct": 23.080781748804423,
+        "r2_log": 0.823038664043168
+      },
+      "fit_seconds": 1.4,
+      "train_val_r2_gap": 0.09779316107589897
+    },
+    {
+      "model": "GradientBoostingRegressor",
+      "feature_set": "core",
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "subsample": 0.8
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8386560882127905,
+        "mae": 2313391.8414099766,
+        "rmse": 5122383.385578171,
+        "medae": 1107568.269143004,
+        "mape_pct": 20.36824223427546,
+        "r2_log": 0.8590013192540806
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7227996648874662,
+        "mae": 2798410.1222633007,
+        "rmse": 7004118.927159486,
+        "medae": 1187316.5958052431,
+        "mape_pct": 22.740380082644794,
+        "r2_log": 0.827427639050505
+      },
+      "fit_seconds": 8.5,
+      "train_val_r2_gap": 0.11585642332532431
+    },
+    {
+      "model": "GradientBoostingRegressor",
+      "feature_set": "core",
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "subsample": 0.8
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9151005524880238,
+        "mae": 1891267.1692237426,
+        "rmse": 3715764.841340922,
+        "medae": 997892.088229333,
+        "mape_pct": 17.415423840331293,
+        "r2_log": 0.8984809434858823
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7243091593766185,
+        "mae": 2820726.7632262916,
+        "rmse": 6985022.4285523165,
+        "medae": 1209452.8535381868,
+        "mape_pct": 22.941623140112284,
+        "r2_log": 0.8201084009029673
+      },
+      "fit_seconds": 13.4,
+      "train_val_r2_gap": 0.19079139311140525
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "feature_set": "core",
+      "params": {
+        "max_iter": 800,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8694342213136824,
+        "mae": 1962339.6845305697,
+        "rmse": 4607978.782188532,
+        "medae": 937195.5890187537,
+        "mape_pct": 17.045506061454553,
+        "r2_log": 0.8997554710476516
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7495478551666952,
+        "mae": 2824170.9696914214,
+        "rmse": 6657620.16356772,
+        "medae": 1176418.5178767904,
+        "mape_pct": 23.2865953610176,
+        "r2_log": 0.8204019519331587
+      },
+      "fit_seconds": 2.9,
+      "train_val_r2_gap": 0.11988636614698722
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "feature_set": "core",
+      "params": {
+        "max_iter": 800,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8972913624317552,
+        "mae": 1727947.1652217053,
+        "rmse": 4086949.517123263,
+        "medae": 820311.2951793005,
+        "mape_pct": 15.048177332745347,
+        "r2_log": 0.920471070081027
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7422610477333946,
+        "mae": 2913240.9667767994,
+        "rmse": 6753776.20300696,
+        "medae": 1211439.725290367,
+        "mape_pct": 23.983907389217435,
+        "r2_log": 0.8118717683664614
+      },
+      "fit_seconds": 3.8,
+      "train_val_r2_gap": 0.1550303146983606
+    },
+    {
+      "model": "RandomForestRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 1,
+        "max_features": 0.5
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9402827893776871,
+        "mae": 974870.9953457819,
+        "rmse": 3116345.1077039856,
+        "medae": 371123.7906715623,
+        "mape_pct": 7.4759998258182785,
+        "r2_log": 0.9775265840976463
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7290695901593969,
+        "mae": 2874627.5004320433,
+        "rmse": 6924453.658468991,
+        "medae": 1181152.681597021,
+        "mape_pct": 23.4865488115236,
+        "r2_log": 0.8174192314581127
+      },
+      "fit_seconds": 3.8,
+      "train_val_r2_gap": 0.21121319921829018
+    },
+    {
+      "model": "RandomForestRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.5
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8438304970822047,
+        "mae": 1694329.7542514114,
+        "rmse": 5039574.886397513,
+        "medae": 670494.2843284216,
+        "mape_pct": 13.48517657803747,
+        "r2_log": 0.9278687363294488
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7281871065870178,
+        "mae": 2812036.6163173686,
+        "rmse": 6935721.770979746,
+        "medae": 1170930.295242336,
+        "mape_pct": 22.688537854196987,
+        "r2_log": 0.8257620272676444
+      },
+      "fit_seconds": 5.2,
+      "train_val_r2_gap": 0.1156433904951869
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 1,
+        "max_features": 0.7
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9996646646112244,
+        "mae": 29970.77119669308,
+        "rmse": 233526.13045350247,
+        "medae": 3.2223761081695557e-07,
+        "mape_pct": 0.40931872509179557,
+        "r2_log": 0.9985443055704004
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7167276690937369,
+        "mae": 2911128.351104852,
+        "rmse": 7080415.012194492,
+        "medae": 1203692.4051564508,
+        "mape_pct": 23.974917029468635,
+        "r2_log": 0.80763292777994
+      },
+      "fit_seconds": 11.0,
+      "train_val_r2_gap": 0.2829369955174875
+    },
+    {
+      "model": "ExtraTreesRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.7
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8536946623811309,
+        "mae": 1695417.9396556888,
+        "rmse": 4877821.172085496,
+        "medae": 694178.036935511,
+        "mape_pct": 13.634600692786197,
+        "r2_log": 0.9283908347139633
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7075532010329355,
+        "mae": 2787296.9429265484,
+        "rmse": 7194159.664745667,
+        "medae": 1134403.5080162901,
+        "mape_pct": 22.28910239279568,
+        "r2_log": 0.830155542921136
+      },
+      "fit_seconds": 6.3,
+      "train_val_r2_gap": 0.1461414613481954
+    },
+    {
+      "model": "GradientBoostingRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "max_depth": 3,
+        "subsample": 0.8
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8358124770958806,
+        "mae": 2289660.4809664567,
+        "rmse": 5167326.035001476,
+        "medae": 1087336.0682574827,
+        "mape_pct": 20.001959601841783,
+        "r2_log": 0.8634434302435666
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7244051590199745,
+        "mae": 2779631.02806962,
+        "rmse": 6983806.178412612,
+        "medae": 1154449.165316937,
+        "mape_pct": 22.43573102456034,
+        "r2_log": 0.8310913805218787
+      },
+      "fit_seconds": 20.5,
+      "train_val_r2_gap": 0.11140731807590609
+    },
+    {
+      "model": "GradientBoostingRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "subsample": 0.8
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9233196726998102,
+        "mae": 1792422.3639029062,
+        "rmse": 3531325.6426082286,
+        "medae": 941661.8302908749,
+        "mape_pct": 16.540350126233903,
+        "r2_log": 0.9079612394861587
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7259365473257309,
+        "mae": 2772382.102657331,
+        "rmse": 6964375.811870732,
+        "medae": 1137500.494891013,
+        "mape_pct": 22.21969501158835,
+        "r2_log": 0.830617500176171
+      },
+      "fit_seconds": 21.4,
+      "train_val_r2_gap": 0.19738312537407932
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "max_iter": 800,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.886443760951097,
+        "mae": 1791366.0402637396,
+        "rmse": 4297355.568866731,
+        "medae": 849148.141843468,
+        "mape_pct": 15.542665221349166,
+        "r2_log": 0.9141391339441571
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7273171860443708,
+        "mae": 2764441.1502215615,
+        "rmse": 6946811.581689518,
+        "medae": 1118285.574669641,
+        "mape_pct": 22.35680431446161,
+        "r2_log": 0.828424011175247
+      },
+      "fit_seconds": 3.5,
+      "train_val_r2_gap": 0.15912657490672621
+    },
+    {
+      "model": "HistGradientBoostingRegressor",
+      "feature_set": "enriched",
+      "params": {
+        "max_iter": 800,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 63,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9328289967300298,
+        "mae": 1460943.487775794,
+        "rmse": 3305116.0000650934,
+        "medae": 714850.1738661965,
+        "mape_pct": 13.00986076892351,
+        "r2_log": 0.9389296363547568
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7186956767259628,
+        "mae": 2844792.7682867306,
+        "rmse": 7055776.889224916,
+        "medae": 1119725.71474751,
+        "mape_pct": 22.82255255342492,
+        "r2_log": 0.8207019385340631
+      },
+      "fit_seconds": 6.3,
+      "train_val_r2_gap": 0.21413332000406704
+    }
+  ],
+  "best_per_family": {
+    "RandomForestRegressor": {
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.5
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7281871065870178,
+        "mae": 2812036.6163173686,
+        "rmse": 6935721.770979746,
+        "medae": 1170930.295242336,
+        "mape_pct": 22.688537854196987,
+        "r2_log": 0.8257620272676444
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8438304970822047,
+        "mae": 1694329.7542514114,
+        "rmse": 5039574.886397513,
+        "medae": 670494.2843284216,
+        "mape_pct": 13.48517657803747,
+        "r2_log": 0.9278687363294488
+      }
+    },
+    "ExtraTreesRegressor": {
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 300,
+        "min_samples_leaf": 3,
+        "max_features": 0.7
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7075532010329355,
+        "mae": 2787296.9429265484,
+        "rmse": 7194159.664745667,
+        "medae": 1134403.5080162901,
+        "mape_pct": 22.28910239279568,
+        "r2_log": 0.830155542921136
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.8536946623811309,
+        "mae": 1695417.9396556888,
+        "rmse": 4877821.172085496,
+        "medae": 694178.036935511,
+        "mape_pct": 13.634600692786197,
+        "r2_log": 0.9283908347139633
+      }
+    },
+    "GradientBoostingRegressor": {
+      "feature_set": "enriched",
+      "params": {
+        "n_estimators": 600,
+        "learning_rate": 0.05,
+        "max_depth": 5,
+        "subsample": 0.8
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7259365473257309,
+        "mae": 2772382.102657331,
+        "rmse": 6964375.811870732,
+        "medae": 1137500.494891013,
+        "mape_pct": 22.21969501158835,
+        "r2_log": 0.830617500176171
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.9233196726998102,
+        "mae": 1792422.3639029062,
+        "rmse": 3531325.6426082286,
+        "medae": 941661.8302908749,
+        "mape_pct": 16.540350126233903,
+        "r2_log": 0.9079612394861587
+      }
+    },
+    "HistGradientBoostingRegressor": {
+      "feature_set": "enriched",
+      "params": {
+        "max_iter": 800,
+        "learning_rate": 0.05,
+        "max_leaf_nodes": 31,
+        "l2_regularization": 1.0,
+        "early_stopping": false
+      },
+      "val": {
+        "n": 2962,
+        "r2": 0.7273171860443708,
+        "mae": 2764441.1502215615,
+        "rmse": 6946811.581689518,
+        "medae": 1118285.574669641,
+        "mape_pct": 22.35680431446161,
+        "r2_log": 0.828424011175247
+      },
+      "train": {
+        "n": 14133,
+        "r2": 0.886443760951097,
+        "mae": 1791366.0402637396,
+        "rmse": 4297355.568866731,
+        "medae": 849148.141843468,
+        "mape_pct": 15.542665221349166,
+        "r2_log": 0.9141391339441571
+      }
+    }
+  },
+  "family_test_reporting_only": {
+    "RandomForestRegressor": {
+      "n": 2603,
+      "r2": 0.7253992398461603,
+      "mae": 2546156.6053271345,
+      "rmse": 6084233.3491200935,
+      "medae": 1020192.8058401383,
+      "mape_pct": 21.186359211130405,
+      "r2_log": 0.8308776800028381
+    },
+    "ExtraTreesRegressor": {
+      "n": 2603,
+      "r2": 0.7363428935875767,
+      "mae": 2471494.0719857244,
+      "rmse": 5961763.384684282,
+      "medae": 981559.6847350914,
+      "mape_pct": 20.24864013932405,
+      "r2_log": 0.8424578297237084
+    },
+    "GradientBoostingRegressor": {
+      "n": 2603,
+      "r2": 0.7466737588059651,
+      "mae": 2469855.445138147,
+      "rmse": 5843796.503891885,
+      "medae": 1029974.884818539,
+      "mape_pct": 20.64505452649548,
+      "r2_log": 0.840956403122002
+    },
+    "HistGradientBoostingRegressor": {
+      "n": 2603,
+      "r2": 0.7415462627810228,
+      "mae": 2478693.267933147,
+      "rmse": 5902641.445041577,
+      "medae": 1010858.1010236889,
+      "mape_pct": 20.357804744175635,
+      "r2_log": 0.8409100381362931
+    }
+  },
+  "baselines_test": {
+    "GlobalMedianBaseline": {
+      "n": 2603,
+      "r2": -0.08192508738220217,
+      "mae": 5808470.802151364,
+      "rmse": 12076847.721975407,
+      "medae": 2801000.0,
+      "mape_pct": 54.386120539587125,
+      "r2_log": -0.012710164672993907
+    },
+    "CityMedianBaseline": {
+      "n": 2603,
+      "r2": -0.05878039999728801,
+      "mae": 5792394.927391471,
+      "rmse": 11946974.623819903,
+      "medae": 2900000.0,
+      "mape_pct": 58.37534840703744,
+      "r2_log": -0.013684465044547123
+    }
+  },
+  "selected": {
+    "model": "HistGradientBoostingRegressor",
+    "feature_set": "enriched",
+    "params": {
+      "max_iter": 800,
+      "learning_rate": 0.05,
+      "max_leaf_nodes": 31,
+      "l2_regularization": 1.0,
+      "early_stopping": false
+    },
+    "train": {
+      "n": 14133,
+      "r2": 0.886443760951097,
+      "mae": 1791366.0402637396,
+      "rmse": 4297355.568866731,
+      "medae": 849148.141843468,
+      "mape_pct": 15.542665221349166,
+      "r2_log": 0.9141391339441571
+    },
+    "val": {
+      "n": 2962,
+      "r2": 0.7273171860443708,
+      "mae": 2764441.1502215615,
+      "rmse": 6946811.581689518,
+      "medae": 1118285.574669641,
+      "mape_pct": 22.35680431446161,
+      "r2_log": 0.828424011175247
+    },
+    "train_val_r2_gap": 0.15912657490672621
+  },
+  "validation_by_city": {
+    "Bengaluru": {
+      "n": 2078,
+      "r2": 0.7472707901344534,
+      "mae": 3017353.969172355,
+      "rmse": 7049323.780253747,
+      "medae": 1232524.9352804795,
+      "mape_pct": 24.55314656197808,
+      "r2_log": 0.8072122184188303
+    },
+    "Chennai": {
+      "n": 274,
+      "r2": 0.8797932363410046,
+      "mae": 908734.7790446957,
+      "rmse": 1537620.3544102772,
+      "medae": 495283.7328834124,
+      "mape_pct": 13.488149536753546,
+      "r2_log": 0.8811273203002433
+    },
+    "Delhi": {
+      "n": 183,
+      "r2": 0.7626742494837516,
+      "mae": 2286167.815644986,
+      "rmse": 3799065.448896135,
+      "medae": 1162469.0005360283,
+      "mape_pct": 17.800637010064964,
+      "r2_log": 0.888533770561671
+    },
+    "Hyderabad": {
+      "n": 243,
+      "r2": 0.8909125614916965,
+      "mae": 1389619.903661255,
+      "rmse": 2444646.399237411,
+      "medae": 812802.3048001397,
+      "mape_pct": 14.665693411329197,
+      "r2_log": 0.9002619816927845
+    },
+    "Kolkata": {
+      "n": 10,
+      "r2": 0.6611373541278105,
+      "mae": 1962797.372897938,
+      "rmse": 2571444.7127169957,
+      "medae": 1211277.444953345,
+      "mape_pct": 29.29339404594431,
+      "r2_log": 0.6919202047829065
+    },
+    "Mumbai": {
+      "n": 174,
+      "r2": 0.5233670316119148,
+      "mae": 5135318.902161888,
+      "rmse": 14156632.827722117,
+      "medae": 1687677.6249204706,
+      "mape_pct": 25.22671746160944,
+      "r2_log": 0.8037719867986919
+    }
+  },
+  "test_overall": {
+    "n": 2603,
+    "r2": 0.7415462627810228,
+    "mae": 2478693.267933147,
+    "rmse": 5902641.445041577,
+    "medae": 1010858.1010236889,
+    "mape_pct": 20.357804744175635,
+    "r2_log": 0.8409100381362931
+  },
+  "test_by_city": {
+    "Bengaluru": {
+      "n": 1652,
+      "r2": 0.7227603012616624,
+      "mae": 2794877.9853871064,
+      "rmse": 6525454.213878281,
+      "medae": 1178825.1063341796,
+      "mape_pct": 22.52621516999002,
+      "r2_log": 0.817590776855943
+    },
+    "Chennai": {
+      "n": 248,
+      "r2": 0.8658247158869543,
+      "mae": 822677.6471848568,
+      "rmse": 1813121.5528180005,
+      "medae": 444826.73682798515,
+      "mape_pct": 10.05136868523059,
+      "r2_log": 0.9314984024723718
+    },
+    "Delhi": {
+      "n": 174,
+      "r2": 0.6778567718076036,
+      "mae": 1600799.6754658085,
+      "rmse": 4988222.181291886,
+      "medae": 466061.1167392479,
+      "mape_pct": 13.677687855742885,
+      "r2_log": 0.9025652932725806
+    },
+    "Hyderabad": {
+      "n": 288,
+      "r2": 0.8282575345142611,
+      "mae": 1887829.747267599,
+      "rmse": 3773108.3300675135,
+      "medae": 862951.3719648519,
+      "mape_pct": 17.45775297327,
+      "r2_log": 0.8657492132097033
+    },
+    "Kolkata": {
+      "n": 9,
+      "r2": 0.80475216412514,
+      "mae": 614036.3432512388,
+      "rmse": 712310.8057208656,
+      "medae": 472921.1590742576,
+      "mape_pct": 19.518201782479306,
+      "r2_log": 0.7269156973606934
+    },
+    "Mumbai": {
+      "n": 232,
+      "r2": 0.7654899031254578,
+      "mae": 3461705.388945073,
+      "rmse": 6916189.630442899,
+      "medae": 1666388.849402926,
+      "mape_pct": 24.577174547780768,
+      "r2_log": 0.807945948081473
+    }
+  },
+  "test_locality_tier": {
+    "seen_locality": {
+      "n": 2484,
+      "r2": 0.7489790924713794,
+      "mae": 2389969.760253607,
+      "rmse": 5802690.415767836,
+      "medae": 966851.0040822611,
+      "mape_pct": 19.68970829732782,
+      "r2_log": 0.8483624276586995
+    },
+    "unseen_locality": {
+      "n": 119,
+      "r2": 0.5944632025628771,
+      "mae": 4330703.293781705,
+      "rmse": 7698237.551562876,
+      "medae": 1906582.5392096522,
+      "mape_pct": 34.30361629014185,
+      "r2_log": 0.7291186360767654
+    }
+  },
+  "error_bands_test": {
+    "Q1 lowest": {
+      "n": 521,
+      "r2": -1.1924493412153656,
+      "mae": 716257.1353847791,
+      "rmse": 1107273.170085487,
+      "medae": 472921.1590742576,
+      "mape_pct": 21.855021379983565,
+      "r2_log": 0.004225502724301222,
+      "price_range_inr": [
+        1100000.0,
+        4416000.0
+      ]
+    },
+    "Q2": {
+      "n": 538,
+      "r2": -4.944164055568587,
+      "mae": 843371.682161766,
+      "rmse": 1173001.3534960635,
+      "medae": 608657.4951112666,
+      "mape_pct": 16.26281601116845,
+      "r2_log": -3.793498117156603,
+      "price_range_inr": [
+        4426000.0,
+        6000000.0
+      ]
+    },
+    "Q3": {
+      "n": 503,
+      "r2": -9.198149998374085,
+      "mae": 1272940.9341800825,
+      "rmse": 2032673.0992294615,
+      "medae": 844522.4838879891,
+      "mape_pct": 17.962223285348276,
+      "r2_log": -6.08081895683292,
+      "price_range_inr": [
+        6004000.0,
+        8450000.0
+      ]
+    },
+    "Q4": {
+      "n": 520,
+      "r2": -3.2098894572581065,
+      "mae": 2133032.09332948,
+      "rmse": 3146866.5789435166,
+      "medae": 1548018.6067754682,
+      "mape_pct": 20.10466151330003,
+      "r2_log": -2.6400566037729485,
+      "price_range_inr": [
+        8453000.0,
+        13500000.0
+      ]
+    },
+    "Q5 highest": {
+      "n": 521,
+      "r2": 0.5163670598563812,
+      "mae": 7438903.388613379,
+      "rmse": 12551990.945794191,
+      "medae": 4281889.99102024,
+      "mape_pct": 25.654668515667773,
+      "r2_log": 0.23656994790009134,
+      "price_range_inr": [
+        13600000.0,
+        180000000.0
+      ]
+    }
+  },
+  "prediction_checks": {
+    "all_finite": true,
+    "all_positive": true,
+    "min_pred_inr": 1161576.3519408177,
+    "max_pred_inr": 177792627.3297308,
+    "train_target_min_inr": 800000.0,
+    "train_target_max_inr": 360000000.0,
+    "within_0_5x_to_1_5x_training_range": true
+  },
+  "unseen_locality_groupkfold": {
+    "overall": {
+      "n": 17095,
+      "r2": 0.5220277003722046,
+      "mae": 3448447.4016029136,
+      "rmse": 8883919.268459363,
+      "medae": 1557740.7729611434,
+      "mape_pct": 29.779733852980854,
+      "r2_log": 0.7398970370092313
+    },
+    "by_city": {
+      "Bengaluru": {
+        "n": 12097,
+        "r2": 0.5386769835771734,
+        "mae": 3456535.3495026175,
+        "rmse": 8953570.87679306,
+        "medae": 1521951.293959598,
+        "mape_pct": 29.028503157019927,
+        "r2_log": 0.7384981919576562
+      },
+      "Chennai": {
+        "n": 1341,
+        "r2": 0.7086143937089515,
+        "mae": 1567069.570810602,
+        "rmse": 2516704.709381848,
+        "medae": 1003345.558535262,
+        "mape_pct": 23.341146391486138,
+        "r2_log": 0.7342540905798366
+      },
+      "Delhi": {
+        "n": 1328,
+        "r2": 0.48598307065640634,
+        "mae": 3954257.5832441184,
+        "rmse": 6686521.761478949,
+        "medae": 2620775.539431044,
+        "mape_pct": 39.762209854503425,
+        "r2_log": 0.7345479453898744
+      },
+      "Hyderabad": {
+        "n": 1430,
+        "r2": 0.7695232467711456,
+        "mae": 2315539.66422241,
+        "rmse": 4188617.664175202,
+        "medae": 1339963.3372471929,
+        "mape_pct": 22.371009553861125,
+        "r2_log": 0.8155832816090489
+      },
+      "Kolkata": {
+        "n": 46,
+        "r2": 0.8623176409297357,
+        "mae": 1852121.2965285934,
+        "rmse": 2634512.478261111,
+        "medae": 1158984.263536095,
+        "mape_pct": 28.78192123050603,
+        "r2_log": 0.7417068416364039
+      },
+      "Mumbai": {
+        "n": 853,
+        "r2": 0.31677487450916564,
+        "mae": 7489315.994120847,
+        "rmse": 18315873.55401683,
+        "medae": 3637178.5617430806,
+        "mape_pct": 47.488327655157725,
+        "r2_log": 0.5985666682863948
+      }
+    }
+  },
+  "final_model_train_fit": {
+    "n": 17095,
+    "r2": 0.8813892462947396,
+    "mae": 1848874.1682749721,
+    "rmse": 4425529.825308554,
+    "medae": 867569.3152988299,
+    "mape_pct": 16.079281282167905,
+    "r2_log": 0.9084442968523923
+  },
+  "feature_importance": [
+    {
+      "feature": "builtup_area_sqft",
+      "mean_r2_log_drop": 0.7470170816888907,
+      "std": 0.013334150319137365
+    },
+    {
+      "feature": "city",
+      "mean_r2_log_drop": 0.22061745460646867,
+      "std": 0.004925040754214376
+    },
+    {
+      "feature": "locality",
+      "mean_r2_log_drop": 0.11524328483137328,
+      "std": 0.005372450667836802
+    },
+    {
+      "feature": "bedrooms",
+      "mean_r2_log_drop": 0.050256990709781714,
+      "std": 0.0034544379377161637
+    },
+    {
+      "feature": "bathrooms",
+      "mean_r2_log_drop": 0.03499411668966841,
+      "std": 0.0026636010872655835
+    },
+    {
+      "feature": "property_type",
+      "mean_r2_log_drop": 0.029953716952361466,
+      "std": 0.0020283597019531995
+    },
+    {
+      "feature": "amenities",
+      "mean_r2_log_drop": 0.010145728094240903,
+      "std": 0.0008632532624678556
+    },
+    {
+      "feature": "balconies",
+      "mean_r2_log_drop": 0.002582796557927436,
+      "std": 0.0005868588661191481
+    },
+    {
+      "feature": "resale",
+      "mean_r2_log_drop": 0.0023923779682605505,
+      "std": 0.000765125407069811
+    },
+    {
+      "feature": "parking",
+      "mean_r2_log_drop": 0.0014842197191666795,
+      "std": 0.0003144887842347097
+    }
+  ],
+  "uncertainty": {
+    "__overall__": {
+      "q10": -0.3202322104376044,
+      "q90": 0.34055859312902065,
+      "n": 2962
+    },
+    "Chennai": {
+      "q10": -0.2073206474649263,
+      "q90": 0.21023368498746214,
+      "n": 274
+    },
+    "Bengaluru": {
+      "q10": -0.3497585777682543,
+      "q90": 0.35536732420709105,
+      "n": 2078
+    },
+    "Mumbai": {
+      "q10": -0.35370186568216366,
+      "q90": 0.4613090538321373,
+      "n": 174
+    },
+    "Delhi": {
+      "q10": -0.2401546492842556,
+      "q90": 0.3163378894155187,
+      "n": 183
+    },
+    "Hyderabad": {
+      "q10": -0.22784508069496423,
+      "q90": 0.2461784117889352,
+      "n": 243
+    }
+  },
+  "acceptance_checks": {
+    "test_r2_overall": {
+      "value": 0.7415462627810228,
+      "threshold": 0.7,
+      "pass": true
+    },
+    "mae_improvement_vs_city_median": {
+      "value": 0.5720779920906751,
+      "threshold": 0.25,
+      "pass": true
+    },
+    "selected_train_val_r2_gap": {
+      "value": 0.15912657490672621,
+      "threshold": 0.2,
+      "pass": true
+    },
+    "per_city_test_r2_high_conf": {
+      "value": {
+        "Bengaluru": 0.7227603012616624,
+        "Chennai": 0.8658247158869543,
+        "Delhi": 0.6778567718076036,
+        "Hyderabad": 0.8282575345142611,
+        "Mumbai": 0.7654899031254578
+      },
+      "threshold": 0.5,
+      "pass": true
+    },
+    "predictions_finite_positive": {
+      "value": {
+        "all_finite": true,
+        "all_positive": true,
+        "min_pred_inr": 1161576.3519408177,
+        "max_pred_inr": 177792627.3297308,
+        "train_target_min_inr": 800000.0,
+        "train_target_max_inr": 360000000.0,
+        "within_0_5x_to_1_5x_training_range": true
+      },
+      "pass": true
+    },
+    "zero_cluster_overlap": {
+      "value": {
+        "train_val": 0,
+        "train_test": 0,
+        "val_test": 0
+      },
+      "pass": true
+    }
+  },
+  "overall_pass": true,
+  "artifact_sha256": {
+    "indian_model_metadata_v1_0_0.json": "ba37d8c32094df0c12e437dd7b1ff4ec09ef9e933bedac70e16a34ead63b7e96",
+    "indian_preprocessing_pipeline_v1_0_0.pkl": "1e04c5e1bd52728e66f3c8d6835d38f9cb23a4f27bbaf7e6a5be3e74ba524ebe",
+    "indian_price_model_v1_0_0.pkl": "f36c24ae0ec00027d0b0cbc620d0b7fff5dcaded4074c1cf990e55549dc25005"
+  },
+  "runtime_seconds": 186.8
+}
